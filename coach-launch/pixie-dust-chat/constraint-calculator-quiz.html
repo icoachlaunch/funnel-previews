@@ -270,7 +270,7 @@
           <span class="field"><span>$</span><input id="lcc-vipRev" type="number" inputmode="decimal" min="0" step="10" placeholder="e.g. 2800"></span></label>
       </div>
       <p class="err" id="lcc-err2" role="alert"></p>
-      <div class="nav"><div class="nav-left"><button type="button" class="btn back" data-back>Back</button><button type="button" class="linkbtn" id="lcc-example">Fill in an example</button></div><button type="button" class="btn" data-next>Next</button></div>
+      <div class="nav"><div class="nav-left"><button type="button" class="btn back" data-back>Back</button></div><button type="button" class="btn" data-next>Next</button></div>
     </section>
 
     <!-- STEP 2: VOLUME -->
@@ -918,18 +918,6 @@
     try { navigator.clipboard.writeText(lastText).then(done, fail); } catch (e) { fail(); }
   });
 
-  $('example').addEventListener('click', function () {
-    setMode('checkout');
-    var ex = { goal: 100000, revenue: 22000, price: 2000, regs: 400, attended: 120, buyers: 10, days: 14, adSpend: 3000, vipRev: 2800 };
-    Object.keys(ex).forEach(function (k) { $(k).value = ex[k]; });
-    var pick = { list: 'small', fit: 'mixed', stay: 'half', objection: 'think', offer: 'awkward', remind: 'email', replay: 'open', followup: 'few', tech: 'minor', track: 'sheet' };
-    Object.keys(pick).forEach(function (q) { var el = form.querySelector('input[name="' + q + '"][value="' + pick[q] + '"]'); if (el) el.checked = true; });
-    Array.prototype.forEach.call(form.querySelectorAll('input[name="channels"]'), function (e) { e.checked = e.value === 'social' || e.value === 'ads'; });
-    [2, 3, 4].forEach(function (n) { $('err' + n).textContent = ''; });
-    Array.prototype.forEach.call(form.querySelectorAll('.missing'), function (el) { el.classList.remove('missing'); });
-    go(5);
-    $('err').textContent = 'Example filled in. Press "Show my diagnosis".';
-  });
 })();
 </script>
 </div>
