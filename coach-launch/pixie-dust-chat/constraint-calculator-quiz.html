@@ -161,6 +161,22 @@
 #lcc .field input[type="text"], #lcc .field input[type="email"] { font-variant-numeric: normal; }
 #lcc .consent { font-size: 12.5px; color: var(--ink-soft); margin: 0; }
 #lcc .start .row.two { align-items: start; }
+#lcc .progress { position: sticky; top: 0; z-index: 5; background: var(--canvas); padding: 10px 0 14px; margin-bottom: 4px; display: grid; gap: 8px; }
+#lcc .progress-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 800; }
+#lcc .progress-top span:last-child { color: var(--ink-soft); font-weight: 600; text-align: right; }
+#lcc .pbar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+#lcc .pbar i { display: block; height: 100%; width: 20%; background: var(--green); border-radius: 99px; transition: width .35s ease; }
+#lcc .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
+#lcc .nav-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+#lcc .nav .btn { margin-left: auto; }
+#lcc .btn.back { background: var(--panel); color: var(--ink); border: 1.5px solid var(--field); border-bottom-width: 1.5px; font-size: 14px; padding: 11px 16px; }
+#lcc .btn.back:hover { background: var(--canvas); }
+#lcc [data-step] .q, #lcc [data-step] label.f { scroll-margin-top: 90px; }
+#lcc .slide-next { animation: lcc-in-next .38s ease both; }
+#lcc .slide-back { animation: lcc-in-back .38s ease both; }
+@keyframes lcc-in-next { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes lcc-in-back { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #lcc .slide-next, #lcc .slide-back { animation: none; } #lcc .pbar i { transition: none; } }
 #lcc footer { margin-top: 28px; font-size: 12.5px; color: var(--ink-soft); }
 
 </style>
@@ -172,9 +188,14 @@
     <p class="lede">Answer a few questions about your last masterclass, workshop or challenge. You'll see where your people went, what each fix is worth in dollars, and whether your event is leaking on volume, skill, system, or more than one.</p>
   </header>
 
+  <div class="progress" id="lcc-progress" aria-live="polite">
+    <div class="progress-top"><span id="lcc-stepLabel">Step 1 of 5</span><span id="lcc-stepName">Where to send it</span></div>
+    <div class="pbar" role="progressbar" aria-label="Your progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="lcc-pbar"><i id="lcc-pbarFill"></i></div>
+  </div>
+
   <!-- STEP 1: NAME AND EMAIL (its own form, so it can connect to the CRM) -->
   <form id="lcc-lead" name="constraint-calculator-lead" class="stack" novalidate style="margin-bottom:18px">
-    <section class="card stack start" aria-labelledby="lcc-s0" id="lcc-start">
+    <section class="card stack start" aria-labelledby="lcc-s0" id="lcc-start" data-step="1">
       <div class="step-head"><span class="n">1</span><div><h2 id="lcc-s0">Where should we send your diagnosis?</h2><p>About 5 minutes, start to finish. Your answers stay between you and the Coach Launch team.</p></div></div>
       <div class="row two">
         <label class="f" for="lcc-name">Your name
@@ -183,9 +204,9 @@
           <span class="field"><input id="lcc-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></span></label>
       </div>
       <p class="consent" id="lcc-consent"></p>
-      <div class="actions" id="lcc-startActions">
-        <button type="submit" class="btn" id="lcc-start-btn">Start my diagnosis</button>
-        <p class="err" id="lcc-startErr" role="alert"></p>
+      <p class="err" id="lcc-startErr" role="alert"></p>
+      <div class="nav" id="lcc-startActions">
+        <button type="submit" class="btn" id="lcc-start-btn">Next</button>
       </div>
       <input type="hidden" name="first_name" id="lcc-leadFirst"><input type="hidden" name="last_name" id="lcc-leadLast">
     </section>
@@ -194,7 +215,7 @@
   <form id="lcc-form" class="stack" novalidate>
     <div class="stack hidden" id="lcc-quiz">
     <!-- STEP 2: NUMBERS -->
-    <section class="card stack" aria-labelledby="lcc-s1">
+    <section class="card stack hidden" aria-labelledby="lcc-s1" data-step="2">
       <div class="step-head"><span class="n">2</span><div><h2 id="lcc-s1">Your last event, by the numbers</h2><p>Use your real numbers. Rough is fine; guesses make the diagnosis less useful.</p></div></div>
       <div class="row">
         <label class="f" for="lcc-goal">Revenue goal for your next event
@@ -235,10 +256,12 @@
         <label class="f" for="lcc-vipRev">VIP / upsell revenue <small>optional</small>
           <span class="field"><span>$</span><input id="lcc-vipRev" type="number" inputmode="decimal" min="0" step="10" placeholder="e.g. 2800"></span></label>
       </div>
+      <p class="err" id="lcc-err2" role="alert"></p>
+      <div class="nav"><div class="nav-left"><button type="button" class="btn back" data-back>Back</button><button type="button" class="linkbtn" id="lcc-example">Fill in an example</button></div><button type="button" class="btn" data-next>Next</button></div>
     </section>
 
     <!-- STEP 2: VOLUME -->
-    <section class="card stack" aria-labelledby="lcc-s2">
+    <section class="card stack hidden" aria-labelledby="lcc-s2" data-step="3">
       <div class="step-head"><span class="n">3</span><div><h2 id="lcc-s2">Getting people in</h2><p>Is enough of the right traffic reaching your event?</p></div></div>
       <fieldset class="q" data-q="channels" data-multi="1"><legend>Where did your registrations come from? <small style="font-weight:500;color:var(--ink-soft)">Pick all that apply.</small></legend>
         <div class="opts">
@@ -263,10 +286,12 @@
           <label class="opt"><input type="radio" name="fit" value="no"><span>Mostly not</span></label>
           <label class="opt"><input type="radio" name="fit" value="unknown"><span>I didn't check</span></label>
         </div></fieldset>
+      <p class="err" id="lcc-err3" role="alert"></p>
+      <div class="nav"><div class="nav-left"><button type="button" class="btn back" data-back>Back</button></div><button type="button" class="btn" data-next>Next</button></div>
     </section>
 
     <!-- STEP 3: SKILL -->
-    <section class="card stack" aria-labelledby="lcc-s3">
+    <section class="card stack hidden" aria-labelledby="lcc-s3" data-step="4">
       <div class="step-head"><span class="n">4</span><div><h2 id="lcc-s3">Getting them to buy</h2><p>Once they're in the room, does your content and offer convert?</p></div></div>
       <fieldset class="q" data-q="stay"><legend>How many of your live attendees stayed until you made the offer?</legend>
         <div class="opts">
@@ -289,10 +314,12 @@
           <label class="opt"><input type="radio" name="offer" value="awkward"><span>A bit awkward or rushed</span></label>
           <label class="opt"><input type="radio" name="offer" value="avoid"><span>I held back or barely pitched</span></label>
         </div></fieldset>
+      <p class="err" id="lcc-err4" role="alert"></p>
+      <div class="nav"><div class="nav-left"><button type="button" class="btn back" data-back>Back</button></div><button type="button" class="btn" data-next>Next</button></div>
     </section>
 
     <!-- STEP 4: SYSTEM -->
-    <section class="card stack" aria-labelledby="lcc-s4">
+    <section class="card stack hidden" aria-labelledby="lcc-s4" data-step="5">
       <div class="step-head"><span class="n">5</span><div><h2 id="lcc-s4">Keeping them on the path</h2><p>What happens automatically between "I'm in" and "I bought"?</p></div></div>
       <fieldset class="q" data-q="remind"><legend>What reminders did registrants get before the event?</legend>
         <div class="opts">
@@ -325,13 +352,9 @@
           <label class="opt"><input type="radio" name="track" value="sheet"><span>A spreadsheet I update</span></label>
           <label class="opt"><input type="radio" name="track" value="none"><span>Not really</span></label>
         </div></fieldset>
-    </section>
-
-    <div class="actions">
-      <button type="button" class="btn" id="lcc-go">Show my diagnosis</button>
-      <button type="button" class="linkbtn" id="lcc-example">Fill in an example</button>
       <p class="err" id="lcc-err" role="alert"></p>
-    </div>
+      <div class="nav"><div class="nav-left"><button type="button" class="btn back" data-back>Back</button></div><button type="button" class="btn" id="lcc-go">Show my diagnosis</button></div>
+    </section>
     </div>
   </form>
 
@@ -465,10 +488,48 @@
     $('leadFirst').value = first; $('leadLast').value = last;
     send({ event: 'quiz_started', name: name, first_name: first, last_name: last, email: email });
     $('quiz').classList.remove('hidden');
-    $('startActions').classList.add('hidden');
     $('s0').textContent = 'Thanks, ' + first + '. Let’s find your leak.';
-    $('s1').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    go(2);
   }
+  /* ---- one section at a time ---- */
+  var STEP_NAMES = ['Where to send it', 'Your last event', 'Getting people in', 'Getting them to buy', 'Keeping them on the path'];
+  var step = 1;
+  function stepEl(n) { return document.querySelector('#lcc [data-step="' + n + '"]'); }
+  function go(n) {
+    var from = step; step = n;
+    for (var i = 1; i <= 5; i++) { var el = stepEl(i); el.classList.add('hidden'); el.classList.remove('slide-next', 'slide-back'); }
+    var cur = stepEl(n); cur.classList.remove('hidden'); void cur.offsetWidth;
+    cur.classList.add(n >= from ? 'slide-next' : 'slide-back');
+    $('stepLabel').textContent = 'Step ' + n + ' of 5';
+    $('stepName').textContent = STEP_NAMES[n - 1];
+    $('pbarFill').style.width = (n * 20) + '%';
+    $('pbar').setAttribute('aria-valuenow', n);
+    var bar = $('progress').offsetHeight, top = cur.getBoundingClientRect().top;
+    if (top < bar || top > window.innerHeight * 0.5) window.scrollTo({ top: Math.max(0, top + window.pageYOffset - bar - 8), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    var first = cur.querySelector('input:not([type=hidden])'); if (first && n > 1 && !first.value) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function checkStep(n) {
+    var c = collect(), sec = stepEl(n);
+    var mine = c.missing.filter(function (k) {
+      var el = form.querySelector('fieldset[data-q="' + k + '"]') || $(k);
+      return el && sec.contains(el);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll('.missing'), function (el) { if (!sec.contains(el)) el.classList.remove('missing'); });
+    if (mine.length) return 'Answer the ' + mine.length + ' highlighted question' + (mine.length > 1 ? 's' : '') + ' to keep going.';
+    if (n === 2) return sanity(c.d);
+    return '';
+  }
+  function next(n) {
+    var msg = checkStep(n);
+    $('err' + n).textContent = msg;
+    if (!msg) go(n + 1);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#lcc [data-next]'), function (b) {
+    b.addEventListener('click', function () { next(+b.closest('[data-step]').getAttribute('data-step')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#lcc [data-back]'), function (b) {
+    b.addEventListener('click', function () { go(+b.closest('[data-step]').getAttribute('data-step') - 1); });
+  });
   $('lead').addEventListener('submit', function (e) { e.preventDefault(); start(); });
   $('result').addEventListener('submit', function (e) { e.preventDefault(); });
   function sendResult(data) {
@@ -820,7 +881,11 @@
       show_up_rate: Math.round(g.show * 100), buyers: g.buyers, offer_price: d.price, sold_on: d.mode, ad_spend: d.adSpend, diagnosis: lastText });
   }
   $('go').addEventListener('click', function () { try { run(); } catch (err) { $('err').textContent = 'Something went wrong showing your diagnosis. Please refresh and try again.'; } });
-  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); if (step < 5) next(step); else run(); });
+  document.getElementById('lcc').addEventListener('input', function (e) {
+    var f = e.target.closest('.field, fieldset.q'); if (f) f.classList.remove('missing');
+  });
+  form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); if (step < 5) next(step); else $('go').click(); } });
 
   $('bookBtn').addEventListener('click', function (e) {
     if (!BOOK_URL) { e.preventDefault(); $('bookNote').textContent = 'Booking link not set yet. Copy your diagnosis and send it to us in the DM instead.'; }
@@ -839,6 +904,9 @@
     var pick = { list: 'small', fit: 'mixed', stay: 'half', objection: 'think', offer: 'awkward', remind: 'email', replay: 'open', followup: 'few', tech: 'minor', track: 'sheet' };
     Object.keys(pick).forEach(function (q) { var el = form.querySelector('input[name="' + q + '"][value="' + pick[q] + '"]'); if (el) el.checked = true; });
     Array.prototype.forEach.call(form.querySelectorAll('input[name="channels"]'), function (e) { e.checked = e.value === 'social' || e.value === 'ads'; });
+    [2, 3, 4].forEach(function (n) { $('err' + n).textContent = ''; });
+    Array.prototype.forEach.call(form.querySelectorAll('.missing'), function (el) { el.classList.remove('missing'); });
+    go(5);
     $('err').textContent = 'Example filled in. Press "Show my diagnosis".';
   });
 })();
