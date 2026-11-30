@@ -164,8 +164,15 @@
 #lcc .progress { position: sticky; top: 0; z-index: 5; background: var(--canvas); padding: 10px 0 14px; margin-bottom: 4px; display: grid; gap: 8px; }
 #lcc .progress-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 800; }
 #lcc .progress-top span:last-child { color: var(--ink-soft); font-weight: 600; text-align: right; }
-#lcc .pbar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
-#lcc .pbar i { display: block; height: 100%; width: 20%; background: var(--green); border-radius: 99px; transition: width .35s ease; }
+#lcc .pbar { position: relative; margin: 0; padding: 0; list-style: none; display: flex; justify-content: space-between; }
+#lcc .pbar::before, #lcc .pbar i { content: ""; position: absolute; left: 17px; top: 50%; height: 4px; margin-top: -2px; border-radius: 99px; }
+#lcc .pbar::before { right: 17px; background: var(--line); }
+#lcc .pbar i { width: 0; background: var(--green); transition: width .35s ease; }
+#lcc .pbar li { position: relative; z-index: 1; }
+#lcc .pbar button { width: 34px; height: 34px; border-radius: 99px; border: 2px solid var(--field); background: var(--panel); color: var(--ink-soft); font: 800 14px var(--font); display: grid; place-items: center; padding: 0; cursor: default; transition: background .25s, border-color .25s, color .25s; }
+#lcc .pbar li.done button { background: var(--green); border-color: var(--green); color: #fff; cursor: pointer; }
+#lcc .pbar li.done button:hover { background: var(--green-edge); }
+#lcc .pbar li.current button { border-color: var(--green); background: var(--green-soft); color: var(--green-edge); box-shadow: 0 0 0 4px #008a0e22; }
 #lcc .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
 #lcc .nav-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 #lcc .nav .btn { margin-left: auto; }
@@ -190,7 +197,13 @@
 
   <div class="progress" id="lcc-progress" aria-live="polite">
     <div class="progress-top"><span id="lcc-stepLabel">Step 1 of 5</span><span id="lcc-stepName">Where to send it</span></div>
-    <div class="pbar" role="progressbar" aria-label="Your progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="lcc-pbar"><i id="lcc-pbarFill"></i></div>
+    <ol class="pbar" role="progressbar" aria-label="Your progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="lcc-pbar"><i id="lcc-pbarFill"></i>
+      <li class="current"><button type="button" data-goto="1" aria-label="Step 1: Where to send it">1</button></li>
+      <li><button type="button" data-goto="2" aria-label="Step 2: Your last event">2</button></li>
+      <li><button type="button" data-goto="3" aria-label="Step 3: Getting people in">3</button></li>
+      <li><button type="button" data-goto="4" aria-label="Step 4: Getting them to buy">4</button></li>
+      <li><button type="button" data-goto="5" aria-label="Step 5: Keeping them on the path">5</button></li>
+    </ol>
   </div>
 
   <!-- STEP 1: NAME AND EMAIL (its own form, so it can connect to the CRM) -->
@@ -502,7 +515,12 @@
     cur.classList.add(n >= from ? 'slide-next' : 'slide-back');
     $('stepLabel').textContent = 'Step ' + n + ' of 5';
     $('stepName').textContent = STEP_NAMES[n - 1];
-    $('pbarFill').style.width = (n * 20) + '%';
+    $('pbarFill').style.width = 'calc((100% - 34px) * ' + ((n - 1) / 4) + ')';
+    Array.prototype.forEach.call(document.querySelectorAll('#lcc [data-goto]'), function (b) {
+      var k = +b.getAttribute('data-goto'), li = b.parentNode;
+      li.classList.toggle('done', k < n); li.classList.toggle('current', k === n);
+      if (k === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
     $('pbar').setAttribute('aria-valuenow', n);
     var bar = $('progress').offsetHeight, top = cur.getBoundingClientRect().top;
     if (top < bar || top > window.innerHeight * 0.5) window.scrollTo({ top: Math.max(0, top + window.pageYOffset - bar - 8), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -526,6 +544,9 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll('#lcc [data-next]'), function (b) {
     b.addEventListener('click', function () { next(+b.closest('[data-step]').getAttribute('data-step')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#lcc [data-goto]'), function (b) {
+    b.addEventListener('click', function () { var k = +b.getAttribute('data-goto'); if (k < step) go(k); });
   });
   Array.prototype.forEach.call(document.querySelectorAll('#lcc [data-back]'), function (b) {
     b.addEventListener('click', function () { go(+b.closest('[data-step]').getAttribute('data-step') - 1); });
