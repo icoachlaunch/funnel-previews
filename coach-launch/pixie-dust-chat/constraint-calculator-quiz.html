@@ -1,12 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager (Coach Launch container, same as coachlaunch.com) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TCDC5ZP');</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Launch Constraint Calculator | Coach Launch</title>
 <style>html,body{margin:0;background:#f7f7f5;}</style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TCDC5ZP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <!-- Coach Launch: Launch Constraint Calculator (paste into a GHL Custom Code element) -->
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -490,6 +500,15 @@
     body.append('source', SOURCE); body.append('page_url', window.location.href.split('?')[0]);
     try { fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }); } catch (e) {}
   }
+  /* dataLayer events for Google Tag Manager (no names or emails, only the quiz's own data) */
+  function track(name, props) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      var ev = { event: 'lcc_' + name, lcc_source: SOURCE };
+      if (props) Object.keys(props).forEach(function (k) { ev[k] = props[k]; });
+      window.dataLayer.push(ev);
+    } catch (e) {}
+  }
   function start() {
     var name = $('name').value.trim(), email = $('email').value.trim();
     $('name').closest('.field').classList.toggle('missing', !name);
@@ -500,6 +519,7 @@
     lead = { name: name, first_name: first, last_name: last, email: email };
     $('leadFirst').value = first; $('leadLast').value = last;
     send({ event: 'quiz_started', name: name, first_name: first, last_name: last, email: email });
+    track('quiz_started');
     $('quiz').classList.remove('hidden');
     $('s0').textContent = 'Thanks, ' + first + '. Let’s find your leak.';
     go(2);
@@ -510,6 +530,7 @@
   function stepEl(n) { return document.querySelector('#lcc [data-step="' + n + '"]'); }
   function go(n) {
     var from = step; step = n;
+    track('step_view', { lcc_step: n, lcc_step_name: STEP_NAMES[n - 1] });
     for (var i = 1; i <= 5; i++) { var el = stepEl(i); el.classList.add('hidden'); el.classList.remove('slide-next', 'slide-back'); }
     var cur = stepEl(n); cur.classList.remove('hidden'); void cur.offsetWidth;
     cur.classList.add(n >= from ? 'slide-next' : 'slide-back');
@@ -900,6 +921,9 @@
       constraint: g.first ? CON[g.first].name : 'None', volume: g.res.volume.status, skill: g.res.skill.status, system: g.res.system.status,
       readiness: g.ready, goal: d.goal, revenue: d.revenue, gap: Math.max(0, d.goal - d.revenue), registrations: d.regs, attended: d.attended,
       show_up_rate: Math.round(g.show * 100), buyers: g.buyers, offer_price: d.price, sold_on: d.mode, ad_spend: d.adSpend, diagnosis: lastText });
+    track('quiz_completed', { lcc_constraint: g.first ? CON[g.first].name : 'None', lcc_volume: g.res.volume.status, lcc_skill: g.res.skill.status,
+      lcc_system: g.res.system.status, lcc_readiness: g.ready, lcc_goal: d.goal, lcc_revenue: d.revenue, lcc_gap: Math.max(0, d.goal - d.revenue),
+      lcc_show_up_rate: Math.round(g.show * 100), lcc_sold_on: d.mode });
   }
   $('go').addEventListener('click', function () { try { run(); } catch (err) { $('err').textContent = 'Something went wrong showing your diagnosis. Please refresh and try again.'; } });
   form.addEventListener('submit', function (e) { e.preventDefault(); if (step < 5) next(step); else run(); });
@@ -909,10 +933,12 @@
   form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); if (step < 5) next(step); else $('go').click(); } });
 
   $('bookBtn').addEventListener('click', function (e) {
+    track('book_click', { lcc_book_url_set: !!BOOK_URL });
     if (!BOOK_URL) { e.preventDefault(); $('bookNote').textContent = 'Booking link not set yet. Copy your diagnosis and send it to us in the DM instead.'; }
   });
 
   $('copyBtn').addEventListener('click', function () {
+    track('copy_diagnosis');
     var done = function () { $('copied').textContent = 'Copied. Paste it into our DM.'; };
     var fail = function () { $('copied').textContent = 'Copy was blocked. Take a screenshot of this page instead.'; };
     try { navigator.clipboard.writeText(lastText).then(done, fail); } catch (e) { fail(); }
