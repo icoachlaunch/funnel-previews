@@ -2601,6 +2601,10 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-vc__play svg { width: 38%; height: 38%; margin-left: 8%; fill: #111; }
 .v3-vc img { box-shadow: none !important; }
 
+/* full-background photo (Matthew, 2 Dec): the host photo fills the video, no framed box; text stays left */
+.v3-vc__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.v3-vc__shade { position: absolute; inset: 0; background: radial-gradient(45% 70% at 18% 50%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%), linear-gradient(90deg, rgba(8,8,10,.82) 0%, rgba(8,8,10,.55) 38%, rgba(8,8,10,0) 62%); }
+
 /* ONE-CLICK UPSELL (decision 13) — a paid event's VIP page and every offer after it: no order form, one Yes button
    charged to the card they just used (AI Studio's one-click upsell block replaces this box), plus No thanks. */
 .v3-oneclick { max-width: 560px; margin: 18px auto 10px; padding: 22px 22px 16px; text-align: center; border-radius: var(--r-md, 14px);
@@ -2720,7 +2724,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
   <div class="cl-container cl-container--narrow cl-hero__stack">
     <p class="v3-pill">Your ticket is confirmed · welcome aboard</p>
     <h1 class="cl-h1">Check Your Email in the Next <span class="v3-hl">Few Minutes</span> for Your Joining Details</h1> <p class="cl-lede">While you wait, watch this short message from Matthew.</p>
-    <div class="cl-video cl-hero__media cl-confirm__video" data-cfe-media="welcome-video"><div class="v3-vc" role="img" aria-label="Video from Matthew White"><div class="v3-vc__txt"><span class="v3-vc__chip">● Welcome aboard</span><p class="v3-vc__ttl">You're In.<em>See You In The Room</em></p><p class="v3-vc__line">Your seat is confirmed. <b>Here's how to get the most</b> from the masterclass</p><p class="v3-vc__with">with <b>Matthew White &amp; Sarah Tynan</b></p></div><span class="v3-vc__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span><div class="v3-vc__card"><img src="https://icoachlaunch.github.io/funnel-previews/coach-launch/phase-3/img/image-ddf966.webp" alt="" style="object-position: 50% 10%"></div><div class="v3-vc__badge"><b>✓</b><span>Ticket confirmed</span></div></div></div><h2 class="cl-h2 cl-h2--center" style="margin-top: var(--sp-5)">You're In, {{contact.first_name}}! Your Seat Is Confirmed.</h2>
+    <div class="cl-video cl-hero__media cl-confirm__video" data-cfe-media="welcome-video"><div class="v3-vc" role="img" aria-label="Video from Matthew White"><img class="v3-vc__bg" src="https://icoachlaunch.github.io/funnel-previews/coach-launch/phase-3/img/image-8810b3.jpg" alt=""><div class="v3-vc__shade"></div><div class="v3-vc__txt"><span class="v3-vc__chip">● Welcome aboard</span><p class="v3-vc__ttl">You're In.<em>See You In The Room</em></p><p class="v3-vc__line">Your seat is confirmed. <b>Here's how to get the most</b> from the masterclass</p><p class="v3-vc__with">with <b>Matthew White &amp; Sarah Tynan</b></p></div><span class="v3-vc__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span></div></div><h2 class="cl-h2 cl-h2--center" style="margin-top: var(--sp-5)">You're In, {{contact.first_name}}! Your Seat Is Confirmed.</h2>
   </div>
 </header>
 
@@ -2733,10 +2737,10 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
     <div class="cl-commbox">
       <div class="cl-commbox__text">
         <p class="cl-commbox__k">Important</p>
-        <h2 class="cl-commbox__h">Join the free <mark class="cl-mark" data-cfe-missing="COMMUNITY_NAME">[TO CONFIRM: community name]</mark> community</h2>
-        <a class="cl-cta" href="CLIENT-TO-SUPPLY-COMMUNITY_URL" target="_blank" rel="noopener"><span class="cl-cta__main">Join The Community</span><span class="cl-cta__sub">Free · <mark class="cl-mark" data-cfe-missing="COMMUNITY_PLATFORM">[TO CONFIRM: platform]</mark></span></a>
+        <h2 class="cl-commbox__h">Join The $100K Day Community</h2>
+        <a class="cl-cta" href="https://www.facebook.com/groups/100kdayvirtualevents" target="_blank" rel="noopener"><span class="cl-cta__main">Join The Community</span><span class="cl-cta__sub">Facebook group</span></a>
       </div>
-      <div class="cl-imgslot cl-commbox__img" data-cfe-media="community-banner">Community / event banner image · 16:9</div>
+      <img class="cl-commbox__img" data-cfe-media="community-banner" src="https://icoachlaunch.github.io/funnel-previews/coach-launch/phase-3/img/community-banner-d21fd7.jpg" alt="The $100K Day Community, a Facebook group hosted by Matthew and Sarah" loading="lazy">
     </div>
   </div>
 </section>
@@ -2769,16 +2773,16 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
               <p class="cl-herotimer__label">Live masterclass starts in</p>
               <div class="cl-countdown cl-countdown--hero" data-deadline="2026-12-03T12:00:00-08:00"><span class="cl-countdown__unit"><span class="cl-countdown__n" data-u="d">00</span><span class="cl-countdown__label">days</span></span><span class="cl-countdown__unit"><span class="cl-countdown__n" data-u="h">00</span><span class="cl-countdown__label">hrs</span></span><span class="cl-countdown__unit"><span class="cl-countdown__n" data-u="m">00</span><span class="cl-countdown__label">min</span></span><span class="cl-countdown__unit"><span class="cl-countdown__n" data-u="s">00</span><span class="cl-countdown__label">sec</span></span></div>
             </div>
-            <a class="cl-cta" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Sniper+Close%E2%84%A2+Masterclass&amp;dates=20261203T200000Z%2F20261204T000000Z&amp;details=Live+on+Zoom+with+Matthew+White.%0AJoin+here%3A+https%3A%2F%2Fsniper.coachlaunch.com%2Fjoin-live&amp;location=https%3A%2F%2Fsniper.coachlaunch.com%2Fjoin-live" target="_blank" rel="noopener"><span class="cl-cta__main">Add To Calendar</span><span class="cl-cta__sub">Thu 3 Dec @ 12pm PT / 3pm ET</span></a>
+            <a class="cl-cta" href="https://www.addevent.com/event/nfv443wbnw5v" data-addevent-id="nfv443wbnw5v" target="_blank" rel="noopener"><span class="cl-cta__main">Add To Calendar</span><span class="cl-cta__sub">Thu 3 Dec @ 12pm PT / 3pm ET</span></a>
           </div>
         </li>
         <li class="cl-ns__step" data-cfe="ns-community">
           <svg class="cl-ns__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><circle cx="17" cy="9.5" r="2.6"/><path d="M3 19.5c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2M14.5 15c2.6-.4 5.6.8 6.5 4.5"/></svg>
           <div>
-            <h3 class="cl-ns__h">Join the free <mark class="cl-mark" data-cfe-missing="COMMUNITY_NAME">[TO CONFIRM: community name]</mark> community</h3>
+            <h3 class="cl-ns__h">Join The $100K Day Community</h3>
             <p class="cl-ns__p">You'll be surrounded by coaches and experts on the same journey. Inside you'll get pre-event posts to get you in the right mindset before the masterclass.</p>
             <p class="cl-ns__p">Once you <strong>(1)</strong> join the community, <strong>(2) introduce yourself and share why you've chosen to join!</strong></p>
-            <a class="cl-cta" href="CLIENT-TO-SUPPLY-COMMUNITY_URL" target="_blank" rel="noopener"><span class="cl-cta__main">Join The Free Community</span><span class="cl-cta__sub">Free · <mark class="cl-mark" data-cfe-missing="COMMUNITY_PLATFORM">[TO CONFIRM: platform]</mark></span></a>
+            <a class="cl-cta" href="https://www.facebook.com/groups/100kdayvirtualevents" target="_blank" rel="noopener"><span class="cl-cta__main">Join The Community</span><span class="cl-cta__sub">Facebook group</span></a>
           </div>
         </li>
         <li class="cl-ns__step">

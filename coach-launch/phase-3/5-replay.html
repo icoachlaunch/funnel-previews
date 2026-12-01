@@ -2230,6 +2230,39 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
   .cfe-page .cl-pill { letter-spacing: .06em; }
   .cfe-page .v3-access { width: auto !important; max-width: 100% !important; margin-left: 0 !important; transform: none !important; white-space: normal !important; }
 }
+/* the video thumbnail v2: dark ground with a faint grid and a brand glow · chip, two-tone title, one line, "— with
+   [host]" on the left · the host in a framed card on the right with a small white badge · play in the middle */
+.v3-vc { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; border-radius: inherit; color: #fff; text-align: left;
+  font-family: var(--font-body);
+  background: radial-gradient(55% 75% at 76% 50%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 3cqw 3cqw,
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 3cqw 3cqw, #0a0a0d; }
+.v3-vc__txt { position: absolute; left: 6cqw; top: 50%; transform: translateY(-50%); width: 37cqw; display: flex; flex-direction: column; gap: 1.4cqw; }
+.v3-vc__chip { align-self: flex-start; padding: .6cqw 1.4cqw; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--brand) 60%, transparent);
+  background: color-mix(in srgb, var(--brand) 18%, transparent); color: color-mix(in srgb, var(--brand) 50%, #fff);
+  font-family: ui-monospace, "Roboto Mono", Menlo, monospace; font-size: 1.1cqw; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.v3-vc__ttl { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display); font-size: 5.2cqw; line-height: 1; letter-spacing: -.02em; }
+.v3-vc__ttl em { display: block; font-style: normal; color: color-mix(in srgb, var(--brand) 58%, #fff); }
+.v3-vc__line { margin: 0; max-width: 30cqw; font-size: 1.6cqw; line-height: 1.4; color: rgba(255,255,255,.82); }
+.v3-vc__line b { color: #fff; }
+.v3-vc__with { margin: .8cqw 0 0; display: flex; align-items: center; gap: 1cqw; font-size: 1.2cqw; color: rgba(255,255,255,.75); }
+.v3-vc__with::before { content: ""; width: 2.6cqw; height: 1px; background: color-mix(in srgb, var(--brand) 60%, #fff); }
+.v3-vc__with b { color: #fff; }
+.v3-vc__card { position: absolute; right: 6cqw; top: 6cqw; bottom: 6cqw; width: 33cqw; border-radius: 2.2cqw; overflow: hidden; background: #d9d9de;
+  border: .25cqw solid color-mix(in srgb, var(--brand) 55%, transparent); box-shadow: 0 0 6cqw color-mix(in srgb, var(--brand) 45%, transparent); }
+.v3-vc__card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.v3-vc__badge { position: absolute; right: 8cqw; bottom: 9cqw; z-index: 2; min-width: 11cqw; padding: 1.2cqw 1.6cqw; border-radius: 1.2cqw;
+  background: #fff; color: #1f1f22; box-shadow: 0 1.2cqw 3cqw rgba(0,0,0,.35); }
+.v3-vc__badge b { display: block; font-size: 2.6cqw; line-height: 1; color: var(--brand); }
+.v3-vc__badge span { display: block; margin-top: .5cqw; font-size: 1.05cqw; }
+.v3-vc__play { position: absolute; left: 50%; top: 50%; z-index: 3; transform: translate(-50%, -50%); width: 7.5cqw; height: 7.5cqw; border-radius: 50%;
+  background: #fff; display: grid; place-items: center; box-shadow: 0 1cqw 3cqw rgba(0,0,0,.4); }
+.v3-vc__play svg { width: 38%; height: 38%; margin-left: 8%; fill: #111; }
+.v3-vc img { box-shadow: none !important; }
+
+/* full-background photo (Matthew, 2 Dec): the host photo fills the video, no framed box; text stays left */
+.v3-vc__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.v3-vc__shade { position: absolute; inset: 0; background: radial-gradient(45% 70% at 18% 50%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%), linear-gradient(90deg, rgba(8,8,10,.82) 0%, rgba(8,8,10,.55) 38%, rgba(8,8,10,0) 62%); }
 
 /* ═══ CFE V3 · live-page responsive fixes (2026-11-19) — appended to every exported page by from-dc.py, after the
    board's own CSS. The board is laid out at desktop width and carries hand-set pixel sizes and positions; these
@@ -2287,7 +2320,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
     <h1 class="cl-h1">Watch the replay — before it's gone</h1>
     <p class="cl-lede">The replay is up for 72 hours only — this room rewards action-takers.</p>
     <div class="cl-video cl-hero__media cl-replay__video" data-cfe-media="replay-video">
-      <div class="cl-imgslot" style="width: 100%">Replay video · the full 4-hour masterclass · 16:9</div>
+      <div class="v3-vc" role="img" aria-label="Masterclass replay with Matthew White and Sarah Tynan"><img class="v3-vc__bg" src="https://icoachlaunch.github.io/funnel-previews/coach-launch/phase-3/img/image-76572f.jpg" alt=""><div class="v3-vc__shade"></div><div class="v3-vc__txt"><span class="v3-vc__chip">● Replay</span><p class="v3-vc__ttl">The Full Masterclass<em>Replay</em></p><p class="v3-vc__line">The whole 4-hour masterclass. <b>Up for 72 hours only</b></p><p class="v3-vc__with">with <b>Matthew White &amp; Sarah Tynan</b></p></div><span class="v3-vc__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span></div>
     </div>
   </div>
 </header>

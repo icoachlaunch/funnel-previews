@@ -2871,6 +2871,18 @@ img.cl-problem__shot.cl-problem__vis { border: 0; background: none; box-shadow: 
   .cfe-page .v3-access { width: auto !important; max-width: 100% !important; margin-left: 0 !important; transform: none !important; white-space: normal !important; }
 }
 
+/* Two-step ticket checkout (2 Dec): step 1 = details (mobile optional, US +1 default) saved to HighLevel before the card; step 2 = the card checkout */
+.cl-2step { max-width: 560px; margin: var(--sp-4) auto 0; padding: clamp(20px, 4vw, 36px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: 0 18px 48px rgba(0,0,0,.10); text-align: left; }
+.cl-2step__steps { list-style: none; margin: 0 0 var(--sp-4); padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cl-2step__steps li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--r-md); background: var(--surface-alt); color: var(--ink-soft); font-family: var(--font-body); font-weight: 700; font-size: var(--fs--1); }
+.cl-2step__steps li span { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--line); color: var(--ink); font-size: 14px; }
+.cl-2step__steps li.is-on { background: var(--crimson-soft); color: var(--ink); }
+.cl-2step__steps li.is-on span { background: var(--crimson); color: #fff; }
+.cl-2step__opt { font-weight: 400; color: var(--ink-soft); }
+.cl-2step__tel { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: var(--sp-2); }
+.cl-2step__hint { margin: -.2rem 0 var(--sp-2); font-family: var(--font-body); font-size: var(--fs--1); color: var(--ink-soft); line-height: 1.45; }
+.cl-2step .cl-cta { margin-top: var(--sp-2); }
+
 /* ═══ CFE V3 · live-page responsive fixes (2026-11-19) — appended to every exported page by from-dc.py, after the
    board's own CSS. The board is laid out at desktop width and carries hand-set pixel sizes and positions; these
    rules undo them below desktop so nothing spills off a tablet or phone. No colour, no copy. ═══════════════════ */
@@ -3467,7 +3479,20 @@ img.cl-problem__shot.cl-problem__vis { border: 0; background: none; box-shadow: 
     </div>
     <h2 class="cl-h2 cl-h2--center">Grab your seat — $27</h2>
     <p class="cl-center cl-vip__secure"><span aria-hidden="true">🔒</span> Secure checkout · confirmation and joining details emailed straight away</p>
-    <div class="cl-embed cl-vip__cart" data-cfe-media="ticket-order-form">Order form embed · GHL one-time product · The Sniper Close™ Masterclass ticket $27 + order bumps</div>
+    <div class="cl-2step" data-cfe-media="ticket-order-form">
+      <ol class="cl-2step__steps" aria-label="Checkout steps"><li class="is-on"><span>1</span>Your details</li><li><span>2</span>Payment</li></ol>
+      <form class="cl-form" action="#checkout-payment" method="get">
+        <label class="cl-label" for="t-first">First name</label>
+        <input class="cl-field" id="t-first" name="first_name" placeholder="Your first name" autocomplete="given-name" required="">
+        <label class="cl-label" for="t-email">Email</label>
+        <input class="cl-field" id="t-email" type="email" name="email" placeholder="Where we'll send your ticket" autocomplete="email" required="">
+        <label class="cl-label" for="t-mobile">Mobile <span class="cl-2step__opt">(optional)</span></label>
+        <div class="cl-2step__tel"><select class="cl-field" aria-label="Country code" name="phone_country"><option selected="">US +1</option><option>CA +1</option><option>UK +44</option><option>AU +61</option><option>NZ +64</option></select><input class="cl-field" id="t-mobile" type="tel" name="phone" placeholder="(555) 123-4567" autocomplete="tel-national"></div>
+        <p class="cl-2step__hint">Only for a text reminder before the masterclass starts. Leave it blank if you'd rather not.</p>
+        <button class="cl-cta cl-cta--block" type="submit"><span class="cl-cta__main">Continue To Payment</span><span class="cl-cta__sub">Step 2: secure card payment · $27</span></button>
+      </form>
+      <p class="cl-fine cl-center">We only use your details for your ticket, your joining link and event reminders. <a href="https://coachlaunch.com/privacy">Privacy</a></p>
+    </div>
     
   </div>
 </section>
