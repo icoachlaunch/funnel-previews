@@ -7,26 +7,18 @@
 <title>The Superfan Ecosystem™ Masterclass — Strategy Session</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Cabin:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=Inter:wght@400;600&display=swap">
 <style>
 body{margin:0}
-/* ═══════════════════════════════════════════════════════════
-   INK — a Coach Launch Brand Kit theme
-   Editorial and considered. Oxblood on warm paper, square corners,
-   no shadows. Reads like a serious book, not a landing page.
-   FONTS: https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;600&display=swap
-   ═══════════════════════════════════════════════════════════ */
-
 
 
 :root, [data-surface=L] {
-  /* ---- Brand ------------------------------------------------ */
+  
   --brand:            #9e2b25;
   --brand-deep:       #7a1f1b;
   --brand-soft:       rgba(158,43,37,.08);
-  --ink-on-brand:     #fdf9f6;   /* 7.4:1 */
+  --ink-on-brand:     #fdf9f6;   
 
-  /* ---- Surface + text --------------------------------------- */
   --canvas:           #fbfaf8;
   --panel:            #f4f1ec;
   --ink:              #14110f;
@@ -34,27 +26,20 @@ body{margin:0}
   --ink-faint:        #7a7065;
   --line:             #e2dbd2;
 
-  /* ---- Paper --------------------------------------------- */
-  /* An elevated card that keeps its own ground whatever surface it
-     sits on - a light slab floating on a dark band. NOT redefined
-     by [data-surface], which is the whole point. */
   --paper:            #fbfaf8;
   --paper-ink:        #14110f;
   --paper-soft:       #5b524a;
   --paper-line:       #e2dbd2;
   --accent:           var(--brand);
 
-  /* ---- Signals ---------------------------------------------- */
   --pos:              #4a6b3f;
   --neg:              #b3402f;
   --highlight:        #efd9a0;
   --ink-on-highlight: #14110f;
 
-  /* ---- Effects ---------------------------------------------- */
   --bg-veil:          rgba(251,250,248,.88);
   --ring:             0 0 0 3px rgba(158,43,37,.35);
 
-  /* ---- Type ------------------------------------------------- */
   --font-display:     'Playfair Display', Georgia, serif;
   --font-body:        'Inter', system-ui, sans-serif;
   --font-mono:        ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -63,31 +48,23 @@ body{margin:0}
   --weight-body-strong: 600;
   --track-display:    -.015em;
   --track-eyebrow:    .3em;
-  --leading-display:  1.1;       /* serif headlines need more air     */
+  --leading-display:  1.1;       
   --leading-body:     1.68;
-  --scale:            1.333;     /* editorial — a dramatic hierarchy  */
+  --scale:            1.333;     
 
-  /* ---- Shape ------------------------------------------------ */
-  --r-lg:  0px;                  /* square. The whole point.          */
+  --r-lg:  0px;                  
   --r-md:  0px;
   --r-xs:  0px;
   --r-pill: 3px;
-  --border-w: 2px;               /* heavier rules stand in for shadow */
+  --border-w: 2px;               
   --shadow-sm: none;
   --shadow-md: none;
   --shadow-lg: none;
 
-  /* ---- Back-compat aliases ---------------------------------- */
   --track:        var(--track-display);
   --weight:       var(--weight-display);
   --eyebrow-track: var(--track-eyebrow);
-  /* ---- Pillars ----------------------------------------------
-     Three colours for a three-part system (the Magic Formula(TM)
-     System Diagram and anything else that needs three equal
-     tracks). Pillar 1 IS the brand. Pillars 2 and 3 differ in hue
-     AND lightness so the three read apart at a glance.
-     Each ships the ink that passes on it - never assume white.
-     Measured: p1 7.43:1  p2 6.85:1  p3 5.63:1       */
+  
   --pillar-1:      #9e2b25;
   --pillar-1-ink:  #ffffff;
   --pillar-2:      #2f5d8c;
@@ -106,8 +83,6 @@ body{margin:0}
   --bg-veil:  rgba(20,17,15,.70);
 }
 
-/* Brand-colour band. Only the slide molds use it, for one peak slide — it is NOT a ground you
-   pick. The Kit's grounds are light and dark. */
 [data-surface=A] {
   --canvas:   var(--brand);
   --panel:    rgba(253,249,246,.1);
@@ -122,33 +97,9 @@ body{margin:0}
 }
 
 :root, [data-surface=L] { --brand: #5c2c61; --ink-on-brand: #ffffff; --font-display: 'EB Garamond', Georgia, serif; --font-body: 'Cabin', system-ui, sans-serif; }
-/* ═══════════════════════════════════════════════════════════
-   THE BUILDING BLOCKS — Coach Launch Brand Kit · Layer 2
-   ═══════════════════════════════════════════════════════════
-
-   The small repeating pieces, defined ONCE. A button, a card, a tick
-   list, a testimonial, a price box. They read their colour, type and
-   shape from whichever theme file is loaded — so the same block looks
-   right on a funnel page, a slide and a social post without being
-   rebuilt for each one.
-
-   HOW TO USE IT
-     <link rel="stylesheet" href="tokens/sovereign.css">   <- Layer 1: the look
-     <link rel="stylesheet" href="blocks.css">             <- Layer 2: this file
-     <link rel="stylesheet" href="surfaces/page.css">      <- Layer 3: the medium
-
-   NOTHING IN THIS FILE NAMES A COLOUR, A FONT OR A PIXEL RADIUS.
-   If you find yourself typing a hex code here, it belongs in a theme.
-
-   THE TYPE SCALE
-     A surface sets --fs-base (the body size for that medium). The theme
-     sets --scale (the ratio between steps). Every heading size below is
-     computed from those two, so a page, a slide and a 1080px post share
-     one hierarchy at three different physical sizes.
-   ─────────────────────────────────────────────────────────── */
 
 :root {
-  --fs-base: 1rem;               /* a surface overrides this          */
+  --fs-base: 1rem;               
 
   --fs--1: calc(var(--fs-base) / var(--scale));
   --fs-0:  var(--fs-base);
@@ -160,8 +111,6 @@ body{margin:0}
   --sp-1: .35rem;  --sp-2: .6rem;   --sp-3: 1rem;
   --sp-4: 1.5rem;  --sp-5: 2.25rem; --sp-6: 3.5rem;  --sp-7: 5rem;
 }
-
-/* ---------- text ------------------------------------------- */
 
 .cl-eyebrow {
   font-family: var(--font-display);
@@ -213,13 +162,8 @@ body{margin:0}
   color: var(--ink-faint);
 }
 
-/* accent-coloured run of text */
 .cl-hl { color: var(--accent); }
 
-/* The highlighter. A full fill, not the classic bottom-half marker stripe.
-   The stripe only works when the page behind the uncovered top half is light —
-   on a dark surface (or a dark-first theme) the recoloured text sits on the dark
-   page and disappears. A full fill reads on all three surfaces and all six themes. */
 .cl-mark {
   background: var(--highlight);
   color: var(--ink-on-highlight);
@@ -235,8 +179,6 @@ body{margin:0}
   margin: var(--sp-5) 0;
 }
 
-/* ---------- the call to action ------------------------------ */
-
 .cl-btn {
   display: inline-flex;
   align-items: center;
@@ -250,7 +192,7 @@ body{margin:0}
   text-decoration: none;
   text-align: center;
   cursor: pointer;
-  padding: .95em 1.9em;
+  padding: 1.1em 2em;
   border: var(--border-w) solid transparent;
   border-radius: var(--r-pill);
   background: var(--brand);
@@ -272,15 +214,12 @@ body{margin:0}
 
 .cl-btn--block { display: flex; width: 100%; }
 
-/* the reassurance line that lives under a button */
 .cl-btn-note {
   font-family: var(--font-body);
   font-size: var(--fs--1);
   color: var(--ink-faint);
   margin-top: var(--sp-2);
 }
-
-/* ---------- containers -------------------------------------- */
 
 .cl-card {
   background: var(--panel);
@@ -313,8 +252,6 @@ body{margin:0}
 }
 .cl-badge--quiet { background: var(--brand-soft); color: var(--accent); }
 
-/* ---------- lists ------------------------------------------- */
-
 .cl-list {
   list-style: none;
   margin: 0 0 var(--sp-4);
@@ -345,8 +282,6 @@ body{margin:0}
   color: var(--accent);
 }
 
-/* ---------- before / after ---------------------------------- */
-
 .cl-compare {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -365,8 +300,6 @@ body{margin:0}
 }
 .cl-compare__side--before .cl-compare__title { color: var(--neg); }
 .cl-compare__side--after  .cl-compare__title { color: var(--pos); }
-
-/* ---------- proof ------------------------------------------- */
 
 .cl-stat { text-align: center; }
 .cl-stat__n {
@@ -418,8 +351,6 @@ body{margin:0}
 }
 .cl-quote__name { font-weight: var(--weight-body-strong); color: var(--ink-soft); }
 
-/* ---------- the offer --------------------------------------- */
-
 .cl-price { text-align: center; }
 .cl-price__was {
   font-family: var(--font-body);
@@ -464,10 +395,6 @@ body{margin:0}
   color: var(--ink);
 }
 
-/* ---------- background image layer -------------------------- */
-/* Any block can sit over a photo. The veil keeps text readable and
-   adapts to the surface automatically.                            */
-
 .cl-bg {
   position: absolute;
   inset: 0;
@@ -482,12 +409,6 @@ body{margin:0}
 }
 .cl-over { position: relative; z-index: 1; }
 
-/* ---------- funnel pieces ----------------------------------- */
-/* Long-form registration and upsell pages need a few parts a slide never
-   does. They live here, not in one page, so every funnel gets them and
-   they change colour with the theme like everything else.            */
-
-/* the sticky strip across the top — dates, "LIVE", scarcity */
 .cl-announce {
   position: sticky;
   top: 0;
@@ -501,7 +422,6 @@ body{margin:0}
 }
 .cl-announce b { color: var(--canvas); }
 
-/* countdown — maximum-contrast pills, readable on any surface */
 .cl-countdown {
   display: inline-flex;
   gap: var(--sp-2);
@@ -532,7 +452,6 @@ body{margin:0}
   opacity: .7;
 }
 
-/* labelled image placeholder — mandatory until real assets arrive */
 .cl-imgslot {
   display: flex;
   align-items: center;
@@ -554,7 +473,6 @@ body{margin:0}
 .cl-imgslot--wide { aspect-ratio: 16 / 9; min-height: 0; }
 .cl-imgslot--tall { aspect-ratio: 3 / 4; min-height: 0; }
 
-/* the order bump in a checkout — must interrupt, not blend */
 .cl-bump {
   border: 2px dashed var(--accent);
   border-radius: var(--r-md);
@@ -569,7 +487,6 @@ body{margin:0}
   margin: 0 0 var(--sp-1);
 }
 
-/* FAQ — built on <details>, so it works with no JavaScript at all */
 .cl-faq { border-top: var(--border-w) solid var(--line); }
 .cl-faq details {
   border-bottom: var(--border-w) solid var(--line);
@@ -606,22 +523,10 @@ body{margin:0}
   margin: 0 0 var(--sp-3);
 }
 
-/* a filled image slot drops the placeholder frame (Matthew, 2026-11-14 — kit bug: padding, dashed border and background stayed on a real photo) */
 img.cl-imgslot:not(.cl-imgslot--round) { padding: 0; border: 0; background: none; object-fit: cover; }
 
-/* ═══════════════════════════════════════════════════════════
-   PAGE — Coach Launch Brand Kit · Layer 3 (surface adapter)
-   For anything read in a browser at arm's length: funnel pages,
-   registration and thank-you pages, sales pages, long-form guides.
-   ═══════════════════════════════════════════════════════════
-
-   Load AFTER a theme and blocks.css. This file owns layout and the
-   base reading size for this medium — and nothing else. No colours,
-   no fonts, no radii. Those come from the theme.
-   ─────────────────────────────────────────────────────────── */
-
 :root {
-  /* the body size for a page; every heading scales up from here */
+  
   --fs-base: clamp(1rem, .95rem + .25vw, 1.125rem);
 
   --maxw:        1120px;
@@ -648,8 +553,6 @@ img, svg, video { max-width: 100%; height: auto; display: block; }
 
 a { color: var(--accent); }
 
-/* ---------- structure --------------------------------------- */
-
 .cl-section {
   position: relative;
   background: var(--canvas);
@@ -658,8 +561,6 @@ a { color: var(--accent); }
 }
 .cl-section--tight { padding-block: var(--sp-5); }
 
-/* A band that flips surface mid-page. Put data-surface on the section
-   itself and every block inside it re-reads its colours. */
 .cl-section[data-surface] { background: var(--canvas); }
 
 .cl-container {
@@ -675,8 +576,6 @@ a { color: var(--accent); }
 .cl-center .cl-lede,
 .cl-center .cl-body { margin-inline: auto; }
 
-/* ---------- grids ------------------------------------------- */
-
 .cl-grid {
   display: grid;
   gap: var(--sp-4);
@@ -684,7 +583,7 @@ a { color: var(--accent); }
 }
 .cl-grid--2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 .cl-grid--3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-/* desktop: always exactly 3 columns (never 4 on wide screens) */
+
 @media (min-width: 900px) { .cl-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .cl-split {
@@ -699,8 +598,6 @@ a { color: var(--accent); }
   .cl-split--wide-right { grid-template-columns: 1fr 1.3fr; }
 }
 
-/* ---------- hero -------------------------------------------- */
-
 .cl-hero {
   position: relative;
   overflow: hidden;
@@ -708,8 +605,6 @@ a { color: var(--accent); }
 }
 .cl-hero .cl-h1 { max-width: 18ch; }
 .cl-center.cl-hero .cl-h1 { max-width: 22ch; margin-inline: auto; }
-
-/* ---------- form -------------------------------------------- */
 
 .cl-field {
   width: 100%;
@@ -734,40 +629,20 @@ a { color: var(--accent); }
   margin-bottom: var(--sp-1);
 }
 
-/* ---------- print ------------------------------------------- */
-
 @media print {
   .cl-section { padding-block: var(--sp-4); break-inside: avoid; }
   .cl-btn { display: none; }
 }
 
-/* ═══════════════════════════════════════════════════════════
-   FUNNEL — Coach Launch Brand Kit · Layer 4 (Cash Flow Engine™ pages)
-   The pieces only event funnels need: popup registration, gate card,
-   agenda timeline, qualifier rows, letter card, upsell yes/no, order
-   form, plan picker, progress steps, booking slot, video slot.
-
-   Load AFTER a theme, blocks.css and surfaces/page.css.
-   Same rule as every other layer: NO colour, font or radius is typed
-   here. Everything reads the theme's tokens, so a funnel reskins by
-   swapping the one token file.
-   ─────────────────────────────────────────────────────────── */
-
-/* ---------- the two fixed standards (Matthew, 2026-10-05) ----
-   These hold on EVERY Kit, on purpose, so they are the only values here
-   that don't come from the theme:
-   · stars are always bright yellow
-   · every image carries a light drop shadow so it lifts off the page */
 :root {
   --cfe-star: #ffc107;
   --cfe-img-shadow: 0 6px 20px rgba(0,0,0,.14), 0 1px 3px rgba(0,0,0,.08);
 }
-/* testimonial and trust-row faces are the exception: flat, no shadow */
+
 .cl-imgslot, .cl-photo, .cl-video,
 .cl-section img:not(.cl-noshadow):not(.cl-avatar):not(.cl-face) { box-shadow: var(--cfe-img-shadow); }
 .cl-avatar, .cl-face { box-shadow: none; }
 
-/* testimonial: quote → photo + name → stars bottom-left */
 .cl-testimonial { display: flex; flex-direction: column; text-align: left; }
 .cl-testimonial .cl-quote__text { flex: 1 1 auto; }
 .cl-testimonial .cl-quote__by { margin-bottom: var(--sp-3); }
@@ -780,7 +655,6 @@ a { color: var(--accent); }
 }
 img.cl-avatar { border: 0; }
 
-/* ---------- section rhythm ---------------------------------- */
 .cl-section { padding-block: var(--sp-6); }
 .cl-section--panel { background: var(--panel); }
 .cl-section--tight { padding-block: var(--sp-5); }
@@ -789,14 +663,12 @@ img.cl-avatar { border: 0; }
 .cl-cta-block .cl-btn { font-size: var(--fs-1); }
 .cl-h2--center { text-align: center; margin-inline: auto; max-width: 24ch; }
 
-/* ---------- top bars ---------------------------------------- */
 .cl-announce .cl-countdown { vertical-align: middle; margin-left: var(--sp-2); }
 .cl-announce .cl-countdown__unit { background: var(--canvas); color: var(--ink); padding: .25em .5em; min-width: 2.6em; }
 .cl-announce .cl-countdown__n { font-size: var(--fs-0); }
 
-/* warning bar on upsell/downsell pages: "your order isn't complete" */
 .cl-warnbar {
-  background: #111111;   /* Matthew (board comment, 2026-10-07): black eyebrow, same as the event-details bar */
+  background: #111111;   
   color: #ffffff;
   border-bottom: 3px solid var(--accent);
   font-family: var(--font-display);
@@ -808,7 +680,6 @@ img.cl-avatar { border: 0; }
   padding: var(--sp-2) var(--sp-3);
 }
 
-/* progress steps: ① Order ✓ ② Upgrade ③ Confirmation */
 .cl-progress {
   display: flex; justify-content: center; gap: var(--sp-3);
   list-style: none; margin: 0; padding: var(--sp-3) var(--sp-3) 0;
@@ -825,8 +696,6 @@ img.cl-avatar { border: 0; }
 .cl-progress li[data-state=now] { color: var(--ink); font-weight: var(--weight-body-strong); }
 .cl-progress li[data-state=now]::before { background: var(--brand); border-color: var(--brand); color: var(--ink-on-brand); }
 
-/* ---------- media slots -------------------------------------- */
-/* A video or image the operator swaps in. Until then it shows what goes there. */
 .cl-video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
 .cl-video > iframe, .cl-video > video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .cl-video .cl-imgslot { position: absolute; inset: 0; min-height: 0; border-radius: inherit; }
@@ -834,7 +703,6 @@ img.cl-avatar { border: 0; }
 .cl-imgslot--square { aspect-ratio: 1; min-height: 0; }
 .cl-photo { width: 100%; border-radius: var(--r-lg); object-fit: cover; }
 
-/* required image slots: before/after pair and the offer-stack visual */
 .cl-compare__img { aspect-ratio: 4 / 3; min-height: 0; margin: 0 0 var(--sp-3); }
 .cl-compare__img.cl-photo, img.cl-compare__img { object-fit: cover; width: 100%; border-radius: var(--r-lg); }
 .cl-compare__side--before .cl-compare__img { border-color: var(--neg); }
@@ -842,14 +710,9 @@ img.cl-avatar { border: 0; }
 .cl-offer-visual { aspect-ratio: 16 / 10; min-height: 0; margin: 0 0 var(--sp-4); }
 img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: none; }
 
-/* ---------- trust row --------------------------------------- */
 .cl-trust { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); flex-wrap: wrap; font-family: var(--font-body); font-size: var(--fs--1); color: var(--ink-soft); margin-top: var(--sp-3); }
 .cl-stars { color: var(--cfe-star); letter-spacing: .1em; margin: 0; line-height: 1; }
 
-/* ---------- popup registration ------------------------------- */
-/* <div class="cl-modal" id="register" hidden> … </div>
-   Every [data-open="register"] opens it; the inline script handles it.
-   Without JavaScript the CTA falls back to #register (an anchor). */
 .cl-modal {
   position: fixed; inset: 0; z-index: 100;
   display: grid; place-items: center;
@@ -871,7 +734,6 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
 }
 .cl-modal .cl-countdown { margin-bottom: var(--sp-3); }
 
-/* ---------- forms -------------------------------------------- */
 .cl-form { display: grid; gap: var(--sp-1); text-align: left; }
 .cl-form__row { display: grid; gap: var(--sp-2); grid-template-columns: 1fr 1fr; }
 .cl-form .cl-btn { margin-top: var(--sp-2); }
@@ -880,7 +742,6 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
 .cl-fine { font-family: var(--font-body); font-size: calc(var(--fs--1) * .92); color: var(--ink-faint); line-height: 1.5; margin-top: var(--sp-2); }
 .cl-fine a { color: inherit; }
 
-/* ---------- qualifier rows ----------------------------------- */
 .cl-qualify { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
 .cl-qualify li {
   display: grid; grid-template-columns: auto 1fr; gap: var(--sp-3); align-items: start;
@@ -895,7 +756,6 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
 }
 .cl-qualify b { color: var(--ink); text-transform: uppercase; letter-spacing: .02em; }
 
-/* ---------- long-form letter --------------------------------- */
 .cl-letter { font-family: var(--font-body); font-size: var(--fs-1); line-height: var(--leading-body); color: var(--ink-soft); }
 .cl-letter p { margin: 0 0 var(--sp-3); }
 .cl-letter strong { color: var(--ink); }
@@ -905,7 +765,7 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
   font-size: var(--fs-2); line-height: var(--leading-display); letter-spacing: var(--track-display);
   color: var(--ink); text-align: center; margin: var(--sp-5) auto; max-width: 24ch; text-wrap: balance;
 }
-/* letter on a card, floating on a dark band */
+
 .cl-lettercard {
   background: var(--paper); color: var(--paper-ink);
   border-radius: var(--r-lg); box-shadow: var(--shadow-lg);
@@ -915,7 +775,6 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
 @media (min-width: 720px) { .cl-lettercard { padding: var(--sp-6); } }
 .cl-signature { font-family: var(--font-display); font-size: var(--fs-2); color: var(--ink); margin-top: var(--sp-4); }
 
-/* ---------- agenda / timeline -------------------------------- */
 .cl-timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
 .cl-timeline li { position: relative; padding: 0 0 var(--sp-4) var(--sp-4); }
 .cl-timeline li::before {
@@ -928,29 +787,23 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
 .cl-timeline__break { font-family: var(--font-body); font-size: var(--fs--1); color: var(--ink-faint); font-style: italic; }
 .cl-timeline li.cl-timeline__break::before { border-color: var(--line); }
 
-/* day blocks (challenge schedule) */
 .cl-day { border: var(--border-w) solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
 .cl-day__head { background: var(--panel); padding: var(--sp-3) var(--sp-4); display: flex; gap: var(--sp-3); align-items: baseline; flex-wrap: wrap; }
 .cl-day__body { padding: var(--sp-4); }
 
-/* ---------- host / bio --------------------------------------- */
 .cl-host { display: grid; gap: var(--sp-5); align-items: center; }
 @media (min-width: 860px) { .cl-host { grid-template-columns: 360px 1fr; } .cl-host--flip { grid-template-columns: 1fr 360px; } .cl-host--flip > :first-child { order: 2; } }
 .cl-tagline { font-family: var(--font-display); font-size: var(--fs-1); font-style: italic; color: var(--ink); margin: 0 0 var(--sp-3); }
 
-/* ---------- logistics strip ---------------------------------- */
-/* guarantee placed inside the offer box, under the CTA (paid ticket page) */
-.cl-guarantee--instack { margin-top: 2.4rem; margin-bottom: 0; }   /* Matthew, canvas 2026-10-07 */
-.cl-offerbox:has(.cl-guarantee--instack) { padding-bottom: 16px; }   /* Matthew, canvas 2026-10-07 */
+.cl-guarantee--instack { margin-top: 2.4rem; margin-bottom: 0; }   
+.cl-offerbox:has(.cl-guarantee--instack) { padding-bottom: 16px; }   
 
-/* WHAT / WHEN / WHY — three standout boxed cards (Matthew, 2026-10-07: "in boxes like I had them before", same on ALL ticket pages) */
 .cl-facts { display: grid; gap: var(--sp-4); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cl-fact { background: var(--paper); color: var(--paper-ink); border: var(--border-w) solid var(--paper-line); border-top: 4px solid var(--accent); border-radius: var(--r-md); box-shadow: var(--shadow-md); padding: var(--sp-4) var(--sp-4) var(--sp-5); text-align: center; }
 .cl-fact__k { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--fs-2); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .cl-fact__v { font-family: var(--font-body); font-size: var(--fs-1); color: var(--paper-ink); margin-top: var(--sp-2); line-height: 1.5; }
 @media (max-width: 760px) { .cl-facts { grid-template-columns: 1fr; gap: var(--sp-3); } }
 
-/* ---------- value stack box ---------------------------------- */
 .cl-offerbox {
   background: var(--paper); color: var(--paper-ink);
   border: 2px solid var(--accent); border-radius: var(--r-lg); box-shadow: var(--shadow-lg);
@@ -960,7 +813,6 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
 .cl-offerbox--dashed { border-style: dashed; }
 .cl-stack__total .cl-stack__value { color: var(--accent); }
 
-/* ---------- upsell yes / no ---------------------------------- */
 .cl-yesno { display: grid; gap: var(--sp-3); justify-items: center; text-align: center; }
 .cl-decline {
   font-family: var(--font-body); font-size: var(--fs--1); color: var(--ink-faint);
@@ -968,7 +820,6 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
   background: none; border: 0; cursor: pointer;
 }
 
-/* ---------- order form --------------------------------------- */
 .cl-order {
   background: var(--paper); color: var(--paper-ink);
   border: var(--border-w) solid var(--paper-line); border-radius: var(--r-lg); box-shadow: var(--shadow-md);
@@ -985,21 +836,17 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
 .cl-bump input { margin-top: .3em; accent-color: var(--brand); width: 1.1em; height: 1.1em; }
 .cl-bump + .cl-bump { margin-top: var(--sp-2); }
 
-/* plan picker (membership / deposit vs pay-in-full) */
 .cl-plans { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .cl-plan { position: relative; display: block; cursor: pointer; border: 2px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4); background: var(--paper); color: var(--paper-ink); }
 .cl-plan input { position: absolute; opacity: 0; }
 .cl-plan:has(input:checked) { border-color: var(--accent); box-shadow: var(--ring); }
 .cl-plan .cl-badge { position: absolute; top: calc(-1 * var(--sp-3)); right: var(--sp-3); }
 
-/* ---------- event gate card ---------------------------------- */
 .cl-gate { position: relative; max-width: 520px; margin: calc(-1 * var(--sp-7)) auto 0; z-index: 2; text-align: center; }
 .cl-gate .cl-imgslot--round { width: 112px; margin: calc(-1 * var(--sp-7)) auto var(--sp-3); border-width: 4px; }
 
-/* ---------- booking slot ------------------------------------- */
 .cl-embed { border: 2px dashed var(--line); border-radius: var(--r-lg); min-height: 520px; display: grid; place-items: center; text-align: center; padding: var(--sp-4); background: var(--panel); font-family: var(--font-mono); font-size: var(--fs--1); color: var(--ink-faint); }
 
-/* ---------- step cards (next steps, how it works) ------------ */
 .cl-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); counter-reset: step; }
 .cl-steps > li { counter-increment: step; display: grid; grid-template-columns: auto 1fr; gap: var(--sp-3); align-items: start; }
 .cl-steps > li::before {
@@ -1009,7 +856,6 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
   font-family: var(--font-display); font-weight: var(--weight-display);
 }
 
-/* ---------- footer ------------------------------------------- */
 .cl-footer { background: #111111; color: #b9b9b9; padding-block: var(--sp-5); text-align: center; font-family: var(--font-body); font-size: var(--fs--1); }
 .cl-footer nav { display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin-bottom: var(--sp-3); font-size: var(--fs-0); }
 .cl-footer a { color: #ffffff; text-decoration: underline; text-underline-offset: .18em; }
@@ -1018,7 +864,6 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
 .cl-footer p { max-width: 72ch; margin: 0 auto; line-height: 1.55; }
 .cl-footer__legal strong { color: #ffffff; }
 
-/* ---------- small helpers ------------------------------------ */
 .cl-mt-0 { margin-top: 0; }
 .cl-mb-0 { margin-bottom: 0; }
 .cl-muted { color: var(--ink-faint); }
@@ -1026,15 +871,9 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
 .cl-pos { color: var(--pos); }
 @media (max-width: 560px) { .cl-form__row { grid-template-columns: 1fr; } .cl-section { padding-block: var(--sp-6); } }
 
-
-/* ═══════════ CTA BUTTON — the Coach Launch standard ═══════════
-   Big, two-line, unmissable: action on line 1 with an arrow, the date on
-   line 2. Fills with --cta, which defaults to the Kit's brand colour.
-   A client can set a dedicated action colour on the OVERRIDES line:
-   --cta / --cta-deep / --ink-on-cta (contrast-checked like --brand). */
 .cl-cta {
   display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: .3em;
-  min-width: min(100%, 22rem); padding: .95em 2.2em .85em;
+  min-width: min(100%, 24rem); padding: 1.25em 2.5em 1.15em;   
   background: var(--cta, var(--brand)); color: var(--ink-on-cta, var(--ink-on-brand));
   border: 0; border-radius: max(var(--r-md), 10px);
   text-decoration: none; text-align: center; cursor: pointer; line-height: 1.1;
@@ -1046,17 +885,16 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
 .cl-cta:focus-visible { outline: none; box-shadow: var(--ring), 0 8px 20px -10px var(--cta, var(--brand)); }
 .cl-cta__main { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--fs-2); letter-spacing: -.01em; }
 .cl-cta__main::after { content: " \2192"; font-weight: 400; }
-.cl-cta__sub { font-family: var(--font-body); font-size: var(--fs--1); font-weight: var(--weight-body-strong); opacity: .92; }
+.cl-cta__sub { font-family: var(--font-body); font-size: max(15px, var(--fs-0)); line-height: 1.3; font-weight: var(--weight-body-strong); opacity: 1; }
 .cl-cta--block { display: flex; width: 100%; }
 @media (max-width: 560px) { .cl-cta { min-width: 100%; padding-inline: 1.2em; } .cl-cta__main { font-size: var(--fs-1); } }
 .cl-cta-stack { display: grid; justify-items: center; gap: var(--sp-2); margin-top: var(--sp-5); }
 .cl-privacy { font-family: var(--font-body); font-size: var(--fs--1); color: var(--ink-faint); margin: 0; }
 
-/* ═══════════ TRUST ROW — overlapping client faces + stars ═══════════ */
 .cl-trustrow { display: flex; align-items: center; justify-content: center; gap: var(--sp-3); flex-wrap: wrap; margin-top: var(--sp-2); }
 .cl-faces { display: flex; }
 .cl-face {
-  width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; /* faces are always round, on every Kit */
+  width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; 
   border: 3px solid var(--canvas); margin-left: -.85rem; background: var(--panel);
   background-image: repeating-linear-gradient(45deg, transparent 0 6px, var(--line) 6px 7px);
 }
@@ -1067,19 +905,14 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
 .cl-trustrow .cl-stars { font-size: var(--fs-0); }
 .cl-quote__by img.cl-avatar { width: 4.2em; height: 4.2em; }
 
-/* ═══════════ CONVERSION BLOCKS (2026-10-05) ═══════════ */
-/* hero: promise → video/image → countdown → CTA → proof → trust row (same order on every screen).
-   Phones: headline and spacing shrink so promise + video/image + countdown + button fit the first screen. */
 .cl-hero__stack { display: flex; flex-direction: column; align-items: center; }
 .cl-hero__stack > * { width: 100%; }
 .cl-hero__cta { margin-top: var(--sp-5); }
 
-/* countdown directly above the main CTA */
 .cl-herotimer { display: grid; justify-items: center; gap: var(--sp-1); }
 .cl-herotimer__label { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--fs--1); letter-spacing: var(--track-eyebrow); text-transform: uppercase; color: var(--ink-soft); }
 .cl-countdown--hero .cl-countdown__unit { min-width: 4.2em; padding: .55em .7em .45em; border-radius: var(--r-md); }
 .cl-countdown--hero .cl-countdown__n { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--fs-2); }
-
 @media (max-width: 640px) {
   .cl-hero { padding-top: var(--sp-4); padding-bottom: var(--sp-5); }
   .cl-hero .cl-eyebrow { font-size: calc(var(--fs--1) * .9); margin-bottom: var(--sp-1); }
@@ -1089,23 +922,20 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
   .cl-countdown--hero { gap: .35rem; }
   .cl-countdown--hero .cl-countdown__unit { min-width: 3.4em; padding: .4em .5em .35em; }
   .cl-countdown--hero .cl-countdown__n { font-size: var(--fs-1); }
-  .cl-hero .cl-cta { padding-block: .8em .7em; }
+  .cl-hero .cl-cta { padding-block: 1.15em 1.05em; }
 }
 
 .cl-exit__img { min-height: 0; aspect-ratio: 16 / 10; margin: var(--sp-2) 0 var(--sp-3); }
 
-/* proof at the button: one real, specific result */
 .cl-proofline {
   margin: var(--sp-1) 0 0; font-family: var(--font-body); font-size: var(--fs--1); font-weight: var(--weight-body-strong);
   color: var(--ink); background: var(--panel); border-radius: var(--r-pill); padding: .4em 1em; display: inline-block; width: auto !important;
 }
 .cl-proofline::before { content: "\2713  "; color: var(--pos); }
 
-/* skimmability */
 .cl-discover { font-size: var(--fs-1); }
 .cl-letter__h { margin-top: var(--sp-5); }
 
-/* mobile-only sticky CTA */
 .cl-stickycta { display: none; }
 @media (max-width: 640px) {
   .cl-stickycta {
@@ -1116,31 +946,28 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
     transform: translateY(110%); transition: transform .25s ease;
   }
   .cl-stickycta.is-on { transform: translateY(0); }
-  .cl-stickycta .cl-cta { padding-block: .7em .6em; }
+  .cl-stickycta .cl-cta { padding-block: .95em .85em; }
 }
-/* hero media sized so the countdown + button reach the first screen on a laptop */
+
 .cl-hero__media { max-width: 640px; margin-inline: auto; }
 @media (min-width: 641px) { .cl-hero { padding-top: var(--sp-5); } .cl-hero .cl-lede { margin-bottom: var(--sp-4); } }
-/* short phones (iPhone SE and smaller, or with browser bars showing): drop the lede to keep the button on screen */
+
 @media (max-width: 640px) and (max-height: 700px) { .cl-hero .cl-lede { display: none; } .cl-hero .cl-h1 { margin-bottom: var(--sp-3); } }
 @media (max-width: 640px) and (max-height: 600px) { .cl-hero { padding-top: var(--sp-3); } .cl-hero .cl-h1 { font-size: 1.4rem; } .cl-herotimer__label { display: none; } }
 @media (min-width: 641px) { .cl-hero .cl-h1 { font-size: min(var(--fs-4), 3.1rem); } .cl-hero__media { max-width: 980px; } }
 
-/* CTA section (locked 2026-10-05): [hero only: countdown] → "Normally $X  Today it's free." → button → proof line → trust row.
-   No privacy line. */
 .cl-priceline { margin: 0; font-family: var(--font-body); font-size: var(--fs-0); font-weight: var(--weight-body-strong); color: var(--ink-soft); }
 .cl-priceline .cl-strike { font-weight: var(--weight-body); margin-right: .35em; }
-.cl-cta-stack .cl-proofline { margin-top: var(--sp-4); }   /* Matthew (canvas 2026-10-07): more air above the proof pill */
-/* on a panel-coloured section the pill needs the paper colour to stand out (Matthew, canvas) */
+.cl-cta-stack .cl-proofline { margin-top: var(--sp-4); }   
+
 .cl-section--panel .cl-proofline { background: var(--paper); }
 @media (max-width: 640px) { .cl-priceline { font-size: var(--fs--1); } }
 
-/* ═══════════ THE REAL PROBLEM — pain cards + reframe (2026-10-05) ═══════════ */
 .cl-pains__h { max-width: 22ch; }
 .cl-pains__sub { max-width: 54ch; }
 .cl-pains__sub strong { color: var(--ink); }
 .cl-pains { display: grid; gap: var(--sp-3); margin-top: var(--sp-4); }
-/* pain cards: 15px corners (Matthew's canvas edit) */
+
 .cl-pain {
   background: var(--paper); color: var(--paper-ink);
   border: var(--border-w) solid var(--line); border-left: 4px solid var(--accent);
@@ -1161,7 +988,6 @@ img.cl-offer-visual { width: 100%; object-fit: contain; border: 0; background: n
 .cl-truth strong { color: var(--ink); }
 @media (max-width: 640px) { .cl-pain { padding: var(--sp-3); } .cl-pain__quote { font-size: var(--fs-1); } .cl-reframe p { font-size: var(--fs-1); } .cl-truth { font-size: var(--fs-0); } }
 
-/* ═══════════ THE SOLUTION — Event Magnet™ showcase (2026-10-05) ═══════════ */
 .cl-pill { display: inline-block; padding: .4em 1.1em; margin: 0 0 var(--sp-3); border-radius: var(--r-pill); background: var(--brand-soft); border: var(--border-w) solid var(--accent); color: var(--accent); font-family: var(--font-mono); font-size: var(--fs--1); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .cl-solution__h { font-size: var(--fs-4); margin-inline: auto; max-width: 20ch; }
 .cl-solution__sub { max-width: 56ch; margin-inline: auto; }
@@ -1174,7 +1000,6 @@ img.cl-solution__img { width: 100%; object-fit: cover; display: block; }
 .cl-solution__quote em { font-style: normal; color: var(--accent); }
 @media (max-width: 640px) { .cl-solution__h { font-size: var(--fs-3); } .cl-solution__body { font-size: var(--fs-0); } .cl-solution__quote { font-size: var(--fs-1); } }
 
-/* host intro card — opens the long-form letter (2026-10-05) */
 .cl-hostcard { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-4); align-items: center; padding: 15px var(--sp-5); margin: 0 0 var(--sp-5); background: var(--paper); border: var(--border-w) solid var(--line); border-radius: 15px; box-shadow: var(--shadow-md); }
 .cl-hostcard__photo { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); border: 2px dashed var(--line); font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); text-transform: uppercase; object-fit: cover; box-shadow: none; }
 img.cl-hostcard__photo { border: 0; }
@@ -1182,15 +1007,13 @@ img.cl-hostcard__photo { border: 0; }
 .cl-hostcard__quote { margin: 0; font-style: italic; font-size: var(--fs-0); line-height: 1.55; color: var(--ink-soft); }
 .cl-hostcard__quote strong { color: var(--accent); font-weight: 800; }
 @media (max-width: 640px) { .cl-hostcard { grid-template-columns: 1fr; text-align: center; padding: var(--sp-4); } .cl-hostcard__photo { margin-inline: auto; } }
-/* the long-form letter reads at up to 800px (Matthew's canvas edit, 2026-10-05) */
+
 .cl-letter.cl-container--letter { max-width: 800px; }
 
-/* countdown inside the registration popup */
 .cl-modal__timer { margin: 0 0 var(--sp-3); }
 .cl-modal__timer .cl-countdown--hero .cl-countdown__unit { min-width: 3.6em; padding: .45em .55em .4em; }
 .cl-modal__timer .cl-countdown--hero .cl-countdown__n { font-size: var(--fs-1); }
 
-/* ═════════ ASK CAMPAIGN (post-registration) ═════════ */
 .cl-confirm { padding-top: var(--sp-6); padding-bottom: var(--sp-6); }
 .cl-confirm__badge {
   display: inline-flex; align-items: center; gap: .5em; margin: 0 auto;
@@ -1253,7 +1076,6 @@ img.cl-hostcard__photo { border: 0; }
   .cl-confirm__once { font-size: var(--fs-0); }
 }
 
-/* ═════════ EVENT GATE ═════════ */
 .cl-gatetop { padding: var(--sp-4) 0; background: var(--canvas); }
 .cl-gatetop__h { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--fs-2); letter-spacing: var(--track-display); color: var(--ink); }
 .cl-gatetop__sub { margin: .25em 0 0; font-family: var(--font-body); color: var(--ink-soft); }
@@ -1291,7 +1113,6 @@ img.cl-hostcard__photo { border: 0; }
   .cl-gatetop__h { font-size: var(--fs-1); }
 }
 
-/* ═════════ REPLAY ═════════ */
 .cl-expirybar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-1) var(--sp-3);
   padding: var(--sp-2) var(--sp-3); background: var(--canvas); color: var(--ink);
@@ -1329,7 +1150,6 @@ img.cl-hostcard__photo { border: 0; }
   .cl-expirybar__label { font-size: calc(var(--fs--1) * .9); }
 }
 
-/* ═════════ APPLICATION / BOOKING ═════════ */
 .cl-booking { display: grid; grid-template-columns: 280px 1fr; gap: var(--sp-4); max-width: 1000px; margin: var(--sp-4) auto 0; align-items: start; }
 .cl-callinfo {
   background: var(--paper); color: var(--paper-ink); border: var(--border-w) solid var(--paper-line);
@@ -1354,7 +1174,6 @@ img.cl-callinfo__photo { border: 0; }
   .cl-callinfo__facts { justify-items: center; }
 }
 
-/* ═════════ VIP UPSELL ═════════ */
 .cl-vip { padding-top: var(--sp-5); }
 .cl-vip__q { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--fs-1); color: var(--accent); }
 .cl-vip__video { width: 100%; max-width: 760px; margin: 0 auto var(--sp-4); }
@@ -1376,7 +1195,6 @@ img.cl-callinfo__photo { border: 0; }
 .cl-vip__cart { min-height: 560px; background: var(--paper); border-radius: 15px; }
 .cl-vip__cart.cl-embed--live iframe { min-height: 560px; }
 
-/* ═════════ HERO HEADLINE WIDTH — max 3 lines on desktop (Matthew, 2026-10-05) ═════════ */
 @media (min-width: 641px) {
   .cl-hero .cl-container--narrow { max-width: 1080px; }
   .cl-hero .cl-h1, .cl-center.cl-hero .cl-h1, .cl-gatehero .cl-h1 { max-width: 980px; margin-inline: auto; }
@@ -1385,7 +1203,6 @@ img.cl-callinfo__photo { border: 0; }
 }
 .cl-hero__stack > .cl-confirm__badge { width: auto; }
 
-/* ═════════ CONFIRMATION (receipt + access) ═════════ */
 .cl-receipt { max-width: 620px; margin-inline: auto; background: var(--paper); color: var(--paper-ink); border: var(--border-w) solid var(--paper-line); border-radius: 15px; box-shadow: var(--shadow-md); padding: var(--sp-4) var(--sp-5); font-family: var(--font-body); }
 .cl-receipt__k { margin: 0 0 var(--sp-2); font-family: var(--font-mono); font-size: var(--fs--1); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .cl-receipt__row { display: flex; justify-content: space-between; gap: var(--sp-3); padding: .65em 0; border-bottom: var(--border-w) solid var(--paper-line); color: var(--paper-soft); }
@@ -1399,7 +1216,6 @@ img.cl-callinfo__photo { border: 0; }
 .cl-access__link { margin-top: var(--sp-1); font-family: var(--font-body); font-weight: var(--weight-body-strong); color: var(--accent); text-decoration: none; }
 .cl-access__link::after { content: " \2192"; }
 
-/* ═════════ THANK-YOU PAGES: community box · email band · next steps · P.S. ═════════ */
 .cl-commbox { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--sp-4); align-items: center; padding: var(--sp-4) var(--sp-5); border: 2px dashed var(--accent); border-radius: 15px; }
 .cl-commbox__k { margin: 0 0 var(--sp-1); font-family: var(--font-mono); font-size: var(--fs--1); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .cl-commbox__h { margin: 0 0 var(--sp-3); font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--fs-2); line-height: var(--leading-display); color: var(--ink); }
@@ -1432,12 +1248,11 @@ img.cl-callinfo__photo { border: 0; }
   .cl-ns-wrap { grid-template-columns: 1fr; gap: var(--sp-3); }
   .cl-ps { grid-template-columns: 1fr; }
 }
-/* Matthew's canvas edits (2026-10-05) */
+
 .cl-vip__videowrap { max-width: 900px; }
 .cl-vip__video { max-width: 900px; margin-bottom: 0; }
 .cl-emailband { background: #111111; }
 
-/* ═════════ MEMBERSHIP ═════════ */
 .cl-seal__big--sm { font-size: 24px; }
 .cl-member__diagram { aspect-ratio: 16 / 9; min-height: 0; width: 100%; max-width: 1040px; margin: var(--sp-3) auto 0; }
 .cl-member__stack li { align-items: flex-start; }
@@ -1465,7 +1280,6 @@ img.cl-callinfo__photo { border: 0; }
 .cl-member__quotes { max-width: 980px; margin-inline: auto; }
 @media (max-width: 640px) { .cl-member__plans { grid-template-columns: 1fr; } }
 
-/* ═════════ PASS (paid audit / strategy session) ═════════ */
 .cl-pass__video { width: 100%; max-width: 760px; margin-inline: auto; }
 .cl-pass__inside { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); align-items: center; max-width: 1040px; margin: var(--sp-4) auto 0; }
 .cl-pass__mock { aspect-ratio: 4 / 3; min-height: 0; width: 100%; }
@@ -1480,7 +1294,6 @@ img.cl-pass__bonusphoto { border: 0; }
 .cl-pass__credit { font-style: italic; }
 @media (max-width: 760px) { .cl-pass__inside, .cl-pass__bonus { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
 
-/* ═════════ PAID REGISTRATION ═════════ */
 html { scroll-behavior: smooth; }
 .cl-whylow { max-width: 660px; margin: 0 auto var(--sp-5); padding: var(--sp-4); border: 2px dashed var(--accent); border-radius: 15px; background: var(--paper); color: var(--paper-ink); text-align: center; }
 .cl-whylow__k { margin: 0 0 var(--sp-2); font-family: var(--font-display); font-weight: var(--weight-display); color: var(--accent); }
@@ -1489,7 +1302,6 @@ html { scroll-behavior: smooth; }
 .cl-finalclose__sign { margin: var(--sp-4) 0 0; font-family: var(--font-body); font-style: italic; color: var(--ink-soft); }
 .cl-finalclose__sign strong { font-style: normal; color: var(--ink); }
 
-/* ═════════ LONG-FORM VIP (Phase 3) ═════════ */
 .cl-vipb { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); align-items: center; max-width: 1040px; margin-inline: auto; }
 .cl-vipb--flip > :first-child { order: 2; }
 .cl-vipb__img { aspect-ratio: 4 / 3; min-height: 0; width: 100%; }
@@ -1509,7 +1321,6 @@ html { scroll-behavior: smooth; }
   .cl-vipshift li { grid-template-columns: 1fr; text-align: center; }
 }
 
-/* ═════════ EVENT DETAILS BAR (paid page, black eyebrow at the very top) ═════════ */
 .cl-eventbar { background: #111111; color: #ffffff; padding: .55rem 0; }
 .cl-facts-strip { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .35rem 1.6rem; }
 .cl-facts-strip li { display: inline-flex; align-items: center; gap: .45em; font-family: var(--font-body); font-weight: var(--weight-body-strong); font-size: var(--fs--1); letter-spacing: .02em; color: #ffffff; white-space: nowrap; }
@@ -1519,19 +1330,17 @@ html { scroll-behavior: smooth; }
 @media (max-width: 640px) {
   .cl-facts-strip { gap: .2rem .9rem; }
   .cl-facts-strip li { font-size: calc(var(--fs--1) * .9); }
-  .cl-facts-strip li.is-price { display: none; }   /* the button already carries the price on phones */
+  .cl-facts-strip li.is-price { display: none; }   
 }
 
-/* ═════════ BUY-TODAY BONUS LINE (paid page) ═════════ */
 .cl-bonusline { max-width: 60ch; margin: var(--sp-3) auto 0; padding: var(--sp-2) var(--sp-3); border-radius: 10px; background: color-mix(in srgb, var(--pos) 12%, #ffffff); border: 2px solid color-mix(in srgb, var(--pos) 35%, transparent); font-family: var(--font-body); font-weight: var(--weight-body-strong); color: #1a1a1a; }
 .cl-bonusline__tag { display: inline-block; margin-right: .4em; padding: .15em .6em; border-radius: var(--r-pill); background: var(--pos); color: #fff; font-family: var(--font-mono); font-size: .8em; letter-spacing: .12em; text-transform: uppercase; }
 .cl-stack__bonus strong { color: var(--pos); }
 
-/* ═════════ VISUAL STORY — long-form letter as image/copy pairs (paid ticket page, Matthew 2026-10-07) ═════════ */
 .cl-story__h { text-align: center; max-width: 720px; margin-left: auto; margin-right: auto; }
 .cl-storypair { display: grid; grid-template-columns: 300px 1fr; gap: var(--sp-4) var(--sp-5); align-items: center; margin: var(--sp-4) 0; }
 .cl-storypair--flip { grid-template-columns: 1fr 300px; }
-.cl-storypair__img { aspect-ratio: 3 / 4;   /* Matthew (canvas 2026-10-07): 300 × 400 portrait */ min-height: 0; width: 100%; border-radius: 15px; object-fit: cover; }
+.cl-storypair__img { aspect-ratio: 3 / 4;    min-height: 0; width: 100%; border-radius: 15px; object-fit: cover; }
 .cl-storypair__copy > p:first-child { margin-top: 0; }
 .cl-storypair__copy > p:last-child { margin-bottom: 0; }
 .cl-story__block { margin: var(--sp-4) 0; }
@@ -1542,8 +1351,6 @@ html { scroll-behavior: smooth; }
   .cl-storypair__img { max-width: 420px; margin: 0 auto; }
 }
 
-/* ═════════ THREE PROBLEMS — what the event solves, in order (replaces the timed run of show on the paid ticket page).
-   Stacked one on top of the other (Matthew, 2026-10-07): each card is a row — problem on the left, how we solve it + outcome on the right. ═════════ */
 .cl-problems { list-style: none; margin: var(--sp-5) auto 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--sp-5); max-width: 980px; }
 .cl-problem { position: relative; background: var(--paper); color: var(--paper-ink); border: var(--border-w) solid var(--paper-line); border-radius: var(--r-md); box-shadow: var(--shadow-md); padding: var(--sp-5) var(--sp-5) var(--sp-4); display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--sp-3) var(--sp-5); align-items: start; }
 .cl-problem__n { position: absolute; top: -22px; left: var(--sp-5); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--ink-on-brand, #fff); font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--fs-2); box-shadow: var(--shadow-sm); }
@@ -1552,7 +1359,7 @@ html { scroll-behavior: smooth; }
 .cl-problem__bens li { font-size: var(--fs-0); }
 .cl-problem__side { grid-column: 2; display: flex; flex-direction: column; gap: var(--sp-3); }
 .cl-problem__img { aspect-ratio: 16 / 9; min-height: 0; width: 100%; border-radius: 12px; object-fit: cover; }
-/* the card is paper even on the dark section: keep the placeholder light */
+
 .cl-problem .cl-imgslot { border-color: var(--paper-line); background-color: color-mix(in srgb, var(--paper-line) 45%, var(--paper)); background-image: repeating-linear-gradient(45deg, transparent 0 10px, var(--paper-line) 10px 11px); color: var(--paper-soft); }
 .cl-problem__k { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--fs--1); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .cl-problem__h { margin: 20px 0 0; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--fs-3); line-height: var(--leading-display); color: var(--paper-ink); }
@@ -1565,19 +1372,17 @@ html { scroll-behavior: smooth; }
   .cl-problem__main, .cl-problem__side, .cl-problem__row--out { grid-column: 1; }
 }
 
-/* VIP long-form tidy (Matthew, 2026-10-07) */
 .cl-vippitch { max-width: 960px; }
 .cl-vippitch__h { font-size: min(var(--fs-3), 1.95rem); line-height: 1.2; }
-.cl-vip__cart { max-width: 660px; margin-inline: auto; }   /* same width as the guarantee box */
+.cl-vip__cart { max-width: 660px; margin-inline: auto; }   
 [data-cfe="14-checkout"] .cl-guarantee { margin-top: var(--sp-4); }
-/* Phase 3 VIP hero spacing + philosophy image (Matthew, canvas 2026-10-07) */
+
 .cl-vip .cl-h1 { margin-top: 19px; }
 .cl-vip .cl-confirm__once { margin-top: 38px; margin-bottom: 17px; }
 [data-cfe="12-philosophy"] .cl-vipb__img { aspect-ratio: auto; width: 445px; max-width: 100%; height: 460px; justify-self: center; }
-/* PASS upsell (Phase 3 p3): long decline lines stay a readable width */
+
 .cl-hero .cl-cta-stack .cl-decline { display: inline-block; max-width: 640px; }
 
-/* ═════════ PASS UPSELL — inside cards · bonus · ROI box (modelled on Matthew's audit page, 2026-10-07) ═════════ */
 [data-cfe="05-inside"] .cl-pass__mock { aspect-ratio: 16 / 9; width: 100%; max-width: 760px; margin: var(--sp-4) auto 0; border-radius: 15px; }
 .cl-passcards { list-style: none; margin: var(--sp-4) 0 0; padding: 0; display: grid; gap: var(--sp-3); }
 .cl-passcards li { position: relative; background: var(--paper); color: var(--paper-ink); border-radius: 12px; box-shadow: var(--shadow-md); padding: var(--sp-3) var(--sp-4) var(--sp-3) 3.4rem; font-family: var(--font-body); font-size: var(--fs-0); line-height: 1.5; }
@@ -1603,7 +1408,7 @@ html { scroll-behavior: smooth; }
 .cl-pass__talk { max-width: 62ch; margin: var(--sp-3) auto 0; text-align: left; }
 @media (max-width: 760px) { [data-cfe="06-bonus"] .cl-pass__bonus { grid-template-columns: 1fr; text-align: center; } .cl-pass__bonusimg { max-width: 360px; } }
 @media (min-width: 900px) { .cl-pass__insideh { white-space: nowrap; } }
-/* PASS upsell — Matthew's canvas edits ported (2026-10-07) */
+
 .cl-pass__bonusimg { aspect-ratio: 9 / 10; }
 .cl-roibox { max-width: 700px; width: 100%; border-style: dashed; }
 .cl-roibox__gain .cl-roibox__big { margin-top: 0; }
@@ -1614,8 +1419,8 @@ html { scroll-behavior: smooth; }
 [data-cfe="09-final-offer"] .cl-offerbox--dashed { padding: 50px 58px; }
 [data-cfe="09-final-offer"] .cl-offerbox--dashed .cl-h2 { margin-top: 31px; }
 .cl-ns__embed { min-height: 220px; margin-top: var(--sp-2); }
-[data-cfe="07-guarantee"] .cl-guarantee, .cl-vip-guarantee { margin-top: 34px; }   /* Matthew, canvas 2026-10-08 (Phase 2 VIP) */
-/* dotted chevron row pointing down to the next block (VIP video → stack) — Matthew's reference, 2026-10-08 */
+[data-cfe="07-guarantee"] .cl-guarantee, .cl-vip-guarantee { margin-top: 34px; }   
+
 .cl-chevrons { display: flex; justify-content: center; gap: 1.1rem; width: 100%; margin: var(--sp-3) auto 0; }
 .cl-chev { width: 54px; height: auto; fill: var(--accent); animation: cl-chev-pulse 1.6s ease-in-out infinite; }
 .cl-chev:nth-child(2n) { animation-delay: .2s; }
@@ -1623,10 +1428,9 @@ html { scroll-behavior: smooth; }
 @keyframes cl-chev-pulse { 0%, 100% { transform: translateY(0); opacity: .85; } 50% { transform: translateY(5px); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .cl-chev { animation: none; } }
 @media (max-width: 640px) { .cl-chev:nth-child(n+5) { display: none; } }
-/* Phase 2 VIP hero: Matthew set it to 472px on the canvas (2026-10-08) — ported as tighter bottom padding, not a fixed height */
+
 [data-cfe="02-hero"].cl-vip:has(+ [data-cfe="03-video"]) { padding-bottom: 26px; }
 
-/* ═══════════ DEPOSIT CLOSE — the price split (Matthew, 2026-10-17) ═══════════ */
 .cl-deposit__split { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); margin: 0 0 var(--sp-5); }
 .cl-deposit__part { background: var(--paper); color: var(--paper-ink); border: 2px solid var(--paper-line); border-radius: 15px; padding: var(--sp-4) var(--sp-3); text-align: center; box-shadow: var(--shadow-md); }
 .cl-deposit__part.is-today { border-color: var(--accent); }
@@ -1637,18 +1441,14 @@ html { scroll-behavior: smooth; }
 .cl-deposit__t { font-size: var(--fs--1); color: var(--paper-soft); margin-top: .4em !important; }
 @media (max-width: 640px) { .cl-deposit__split { grid-template-columns: 1fr; } }
 
-/* CLIENT DOCUMENT IMAGES — the client's Magic Formula™ visual and Event Magnet™ tool are shown WHOLE, never cropped
-   (Matthew, 2026-10-22: "I need the entire image brought in"). Their own proportions win over the slot's 16:9. */
 img[data-cfe-media="system-diagram"], img[data-cfe-media="event-magnet"], img[data-cfe-media="event-magnet-tool"] {
   aspect-ratio: auto !important; height: auto !important; object-fit: contain !important; background: transparent; }
 
-/* TRUST ROW placeholders — a face with no client photo yet shows a neutral silhouette, so the row is always visible (Matthew, 2026-10-22) */
 span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--paper));
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='15' r='7' fill='%23a3a3a3'/%3E%3Cpath d='M6 38c1.5-8 7-12 14-12s12.5 4 14 12z' fill='%23a3a3a3'/%3E%3C/svg%3E");
   background-size: 100% 100%; background-repeat: no-repeat; }
 
-/* ── 10 · BEFORE / AFTER — the transformation band (2026-10-22) ─────────────────────────────── */
-.cl-ba { background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--accent) 10%, var(--canvas)) 0%, var(--canvas) 70%); } /* light band (Matthew, 2026-10-22) */
+.cl-ba { background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--accent) 10%, var(--canvas)) 0%, var(--canvas) 70%); } 
 .cl-ba__pics { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); max-width: 1000px; margin: var(--sp-5) auto var(--sp-5); align-items: center; }
 .cl-ba__pic { position: relative; margin: 0; }
 .cl-ba__img, img.cl-ba__img { display: block; width: 100%; aspect-ratio: 4 / 3; min-height: 0; object-fit: cover; border-radius: var(--r-lg); }
@@ -1672,8 +1472,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .cl-ba__before i { background: var(--neg); }
 .cl-ba__after i { background: var(--pos); }
 .cl-ba__to { display: grid; place-items: center; color: var(--accent); font-size: 1.5em; font-weight: 800; }
-/* Mobile (Matthew, 2026-10-22): never interleave — the whole BEFORE block (full-width picture + every before line),
-   a down arrow, then the whole AFTER block. The wrappers dissolve (display:contents) and order re-sequences the pieces. */
+
 @media (max-width: 720px) {
   .cl-ba__grid { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-4); }
   .cl-ba__pics, .cl-ba__rows, .cl-ba__head, .cl-ba__row { display: contents; }
@@ -1692,11 +1491,6 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .cl-ba__img.cl-imgslot { display: grid; place-items: center; padding: 3em 1.5em 1em; }
 .cl-solution__benefits { display: inline-grid; text-align: left; gap: .35em; margin: var(--sp-3) auto var(--sp-2); font-size: var(--fs-1); }
 
-/* ── HERO LAYOUT: 2-column ("split") — Matthew, 2026-10-23. Switch: --layout hero=split (values LAYOUT {"hero": "split"}).
-   Top, full width and centred: the avatar call-out (pill), the headline, the sub-headline.
-   Underneath, two columns: LEFT the event's name + one-line promise (HERO_EVENT_TITLE / HERO_EVENT_BLURB), the countdown,
-   price line, button, privacy line, proof and trust row; RIGHT the hero image/video with a "Live Event" badge under it.
-   Always on the light page background. Phones: one column — call-out, headline, sub-headline, event name, image, countdown, button. */
 .cl-hero__event, .cl-hero__live { display: none; }
 .cl-hero[data-layout="split"] .cl-hero__event { display: block; }
 .cl-hero[data-layout="split"] .cl-hero__live { display: inline-flex; }
@@ -1732,12 +1526,6 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
   .cl-hero[data-layout="split"] .cl-hero__cta .cl-cta { min-width: min(100%, 26rem); }
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════════
-   VIP VISUALS — the five VIP deliverables as generated mockups (no image files).
-   Each .vv is a 4:3 card that scales with its container (em units from a 480px design).
-   Only the client's photos drop in: host-avatar (square headshot), host-action (16:9 action shot),
-   logo, testimonial-1..3 (attendee faces). Everything else is brand-kit tokens.
-   ═══════════════════════════════════════════════════════════════════════════════ */
 .vv { container-type: inline-size; width: 100%; }
 .vv__art { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 15px;
   background: var(--panel); box-shadow: var(--shadow-md); font-size: calc(100cqw / 30); font-family: var(--font-body); color: var(--ink); isolation: isolate; }
@@ -1758,7 +1546,6 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 @keyframes vv-blink { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .vv .vv-pill--live::before { animation: none; } }
 
-/* ── 1 · THE VIP PARTY — a live room: host tile + VIP tiles, evergreen (no dates) ─ */
 .vv--party .vv__art { background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 45%, #1a1a1a) 0%, #1a1a1a 60%); color: #fff; padding: .9em; display: flex; flex-direction: column; gap: .7em; }
 .vv--party .vv-confetti { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--accent); opacity: .9; pointer-events: none; }
 .vv--party .vv-confetti circle:nth-child(odd), .vv--party .vv-confetti rect:nth-child(3n) { fill: var(--pos); }
@@ -1784,9 +1571,6 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .vv--party .vv-foot__k { font-family: var(--font-display); font-weight: var(--weight-display); color: #fff; letter-spacing: .06em; text-transform: uppercase; }
 .vv--party .vv-foot__dot { opacity: .5; }
 
-/* ── 2 · COACHING IN YOUR POCKET — a phone with the host in a chat ─────────────── */
-/* ── Coaching In Your Pocket — WhatsApp-style thread on a full phone (Matthew's reference, 2026-10-08).
-   Portrait 3:4 card. App colours are fixed (it has to read as WhatsApp); the brand shows only in the access tag and the backdrop. */
 .vv--pocket .vv__art { aspect-ratio: 3 / 4; background: radial-gradient(80% 70% at 50% 0%, color-mix(in srgb, var(--accent) 16%, var(--paper)) 0%, var(--panel) 72%); display: grid; place-items: center; padding: 1.4em 0 1em; }
 .vv--pocket .vv-phone { position: relative; width: 19.4em; height: 37.2em; border-radius: 2.6em; background: #15181c; padding: 1.35em .55em .7em; box-shadow: 0 1.6em 2.4em -1em rgba(0,0,0,.45), 0 0 0 .08em #4a5059 inset; }
 .vv--pocket .vv-phone::before { content: ""; position: absolute; left: -.22em; top: 7em; width: .22em; height: 2.6em; background: #2a2e34; border-radius: .2em 0 0 .2em; box-shadow: 0 3.6em 0 #2a2e34; }
@@ -1836,10 +1620,6 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .vv--pocket .vv-ptitle { position: absolute; left: 8.67em; top: 1.31em; z-index: 2; margin: 0; font-family: var(--font-body); font-weight: 700; font-size: 1.14em; line-height: 1; color: var(--accent); }
 .cl-vipb__vis .vv--pocket .vv__art { aspect-ratio: 30 / 43.7; }
 
-/* ── 3 · THE SECRET TO MAKING IT STICK — tall flat-lay (sized to the copy beside it):
-       the Magic Formula one-pager (system-diagram) on top, the Event Magnet one-page tool (event-magnet-tool) below
-       with the host's worked example, and the hardcover workbook. Either sheet takes the client's real image
-       (landscape, ~1.4:1); otherwise both are drawn from slots. Hot step = MAGIC_FORMULA_HOT_STEP (1–9). ─ */
 .cl-vipb__vis .vv--workbook .vv__art { aspect-ratio: 15 / 23; }
 .vv--workbook .vv__art { background: radial-gradient(80% 70% at 50% 0%, color-mix(in srgb, var(--accent) 16%, var(--paper)) 0%, var(--panel) 72%); --s1: var(--accent); --s2: color-mix(in srgb, var(--accent) 55%, #3b2a7a); --s3: color-mix(in srgb, var(--accent) 45%, #8a6a12); }
 .vv--workbook .vv-k { font-family: var(--font-display); font-weight: var(--weight-display); font-size: .4em; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
@@ -1851,7 +1631,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .vv--workbook .vv-face { width: 2.2em; height: 2.2em; border-radius: 50%; flex: none; border: .12em solid var(--paper); box-shadow: 0 0 0 .1em var(--accent); }
 .vv--workbook .vv-face.ph { font-size: 1em; }
 .vv--workbook .vv__art img.vv-face { width: 2.2em; height: 2.2em; flex: none; }
-/* the Magic Formula one-pager */
+
 .vv--workbook .vv-map { left: 5.2em; top: 1.8em; width: 22.8em; height: 16.6em; transform: rotate(-2deg); z-index: 1; }
 .vv--workbook .vv-map__in { font-size: .832em; padding: 1em 1em .8em; display: flex; flex-direction: column; gap: .55em; }
 .vv--workbook .vv-mhead { display: flex; justify-content: space-between; align-items: center; gap: .6em; }
@@ -1885,7 +1665,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .vv--workbook .vv-cta b { flex: 1; background: rgba(255,255,255,.6); max-width: 55%; }
 .vv--workbook .vv-cta i { width: 6em; height: 1.1em; border-radius: .3em; background: var(--pos); }
 .vv--workbook .vv-clip { position: absolute; top: -.5em; left: 50%; width: 3em; height: 1em; transform: translateX(-50%); border-radius: .25em .25em .1em .1em; background: linear-gradient(#d4d4d4, #8d8d8d); box-shadow: 0 .15em .3em rgba(0,0,0,.35); z-index: 2; }
-/* the Event Magnet one-page tool */
+
 .vv--workbook .vv-tool { left: 5.26em; top: 18.65em; width: 22.8em; height: 16.6em; transform: rotate(2.5deg); z-index: 2; }
 .vv--workbook .vv-tool__in { display: flex; flex-direction: column; }
 .vv--workbook .vv-thead { background: #1c1c1c; color: #fff; padding: .75em .9em .7em; display: flex; justify-content: space-between; align-items: center; gap: .6em; }
@@ -1916,7 +1696,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .vv--workbook .vv-chip--2 { border-top-color: var(--s2); } .vv--workbook .vv-chip--3 { border-top-color: var(--s3); }
 .vv--workbook [data-hot="1"] [data-n="1"].vv-chip, .vv--workbook [data-hot="2"] [data-n="2"].vv-chip, .vv--workbook [data-hot="3"] [data-n="3"].vv-chip, .vv--workbook [data-hot="4"] [data-n="4"].vv-chip, .vv--workbook [data-hot="5"] [data-n="5"].vv-chip, .vv--workbook [data-hot="6"] [data-n="6"].vv-chip, .vv--workbook [data-hot="7"] [data-n="7"].vv-chip, .vv--workbook [data-hot="8"] [data-n="8"].vv-chip, .vv--workbook [data-hot="9"] [data-n="9"].vv-chip { background: var(--accent); color: #fff; transform: scale(1.15); }
 .vv--workbook .vv-sticky { position: absolute; right: -1em; top: -1.4em; width: 6.6em; padding: .65em .55em; background: #ffe27a; color: #3a2e00; font-family: var(--font-display); font-weight: var(--weight-display); font-size: .5em; line-height: 1.15; transform: rotate(8deg); box-shadow: 0 .4em .8em rgba(0,0,0,.3); z-index: 3; }
-/* the hardcover workbook with stage tabs */
+
 .vv--workbook .vv-book { position: absolute; left: .06em; top: 29em; width: 13.2em; height: 18em; transform: rotate(-7deg); z-index: 3; }
 .vv--workbook .vv-cover { position: absolute; inset: 0; border-radius: .25em .5em .5em .25em; padding: 1.3em 1em 1em 1.5em; display: flex; flex-direction: column; justify-content: space-between;
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 88%, #fff) 0%, var(--accent) 45%, color-mix(in srgb, var(--accent) 70%, #000) 100%); color: var(--ink-on-brand, #fff);
@@ -1933,7 +1713,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .vv--workbook .vv-tabs i:nth-child(1) { background: var(--s1); filter: brightness(1.25); }
 .vv--workbook .vv-tabs i:nth-child(2) { background: var(--s2); }
 .vv--workbook .vv-tabs i:nth-child(3) { background: var(--s3); }
-/* seal + pen */
+
 .vv--workbook .vv-seal { position: absolute; right: 23.3em; top: .84em; width: 5em; height: 5em; border-radius: 50%; z-index: 4; display: grid; place-content: center; text-align: center; padding: .4em;
   background: #ffe27a; color: #3a2e00; transform: rotate(12deg); box-shadow: 0 .4em 1em rgba(0,0,0,.35), inset 0 0 0 .2em #fff3c4; font-family: var(--font-display); font-weight: var(--weight-display); line-height: 1.05; text-transform: uppercase; }
 .vv--workbook .vv-seal span { font-size: .42em; }
@@ -1941,12 +1721,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .vv--workbook .vv-pen { position: absolute; left: 16.14em; bottom: 5.02em; width: 12em; height: .6em; border-radius: .3em .1em .1em .3em; z-index: 4; transform: rotate(-10deg);
   background: linear-gradient(90deg, #d9d9d9 0 6%, #1f1f1f 6% 80%, var(--accent) 80% 84%, #1f1f1f 84%); box-shadow: 0 .35em .6em rgba(0,0,0,.45); }
 .vv--workbook .vv-pen::before { content: ""; position: absolute; left: -.9em; top: 0; border-style: solid; border-width: .3em .9em .3em 0; border-color: transparent #d9d9d9 transparent transparent; }
-/* in the stack composite: just the book + the tool, scaled into the 4:3 card */
 
-/* ── 4 · THE RECORDINGS VAULT — a stack of session players + slides + cheat sheet ─ */
-/* ── VIP #4 The Recordings Vault (v2, 2026-10-23): the same light stage as Pocket / Workbook / +1. A laptop opened on the
-   VIP Vault library (full recording playing, the sessions, the downloads), the cheat sheet and the slides on the desk in
-   front, a "For life" seal. 30em × 22.5em (4:3). In the offer stack only the laptop screen shows. */
 .vv--vault .vv__art { background: radial-gradient(80% 70% at 50% 0%, color-mix(in srgb, var(--accent) 16%, var(--paper)) 0%, var(--panel) 72%); color: var(--ink); }
 .vv--vault .vv-vtitle { position: absolute; left: 0; right: 0; top: .8em; margin: 0; text-align: center; font-family: var(--font-body); font-weight: 700; font-size: 1.14em; line-height: 1; color: var(--accent); }
 .vv--vault .vv-forever { position: absolute; left: .7em; top: .5em; z-index: 5; width: 4em; height: 4em; border-radius: 50%; display: grid; place-content: center; text-align: center; background: var(--pos); color: #fff; transform: rotate(-8deg);
@@ -1998,19 +1773,18 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .vv--vault .vv-cap { position: absolute; left: 50%; bottom: .9em; z-index: 5; transform: translateX(-50%); white-space: nowrap; padding: .5em 1.1em; border-radius: 2em; background: var(--paper);
   border: .08em solid var(--paper-line); color: var(--paper-ink); box-shadow: 0 .2em .6em rgba(0,0,0,.08); font-family: var(--font-display); font-weight: var(--weight-display); font-size: .62em; letter-spacing: .1em; text-transform: uppercase; }
 
-/* ── 5 · BRING YOUR +1 — two "VIP ACCESS" lanyard passes hanging down (modelled on Matthew's Cash Flow Engine VIP pass) ─ */
 .cl-vipb__vis .vv--plusone .vv__art { aspect-ratio: 30 / 39.6; }
 .vv--plusone .vv__art { background: radial-gradient(80% 70% at 50% 0%, color-mix(in srgb, var(--accent) 16%, var(--paper)) 0%, var(--panel) 72%); overflow: hidden; }
 .vv--plusone .vv-pass { position: absolute; width: 13.2em; }
 .vv--plusone .vv-pass p { margin: 0; }
 .vv--plusone .vv-pass--a { left: 1.1em; top: 6.4em; transform: rotate(-5deg); transform-origin: 50% -9em; z-index: 2; }
 .vv--plusone .vv-pass--b { left: 16.3em; top: 8.8em; transform: rotate(4deg); transform-origin: 50% -12em; z-index: 1; }
-/* lanyard: black strap running up out of frame, metal swivel clip, rivet through the slot */
+
 .vv--plusone .vv-strap { position: absolute; left: 50%; bottom: calc(100% - 1.6em); width: 1.5em; height: 20em; transform: translateX(-50%); border-radius: .2em; background: linear-gradient(90deg, #0d0d0d, #2a2a2a 45%, #111); box-shadow: 0 .3em .6em rgba(0,0,0,.35); }
 .vv--plusone .vv-clip { position: absolute; left: 50%; top: -2.6em; width: 1.9em; height: 2.6em; transform: translateX(-50%); border-radius: .35em .35em .25em .25em; background: linear-gradient(90deg, #8d8d8d, #f4f4f4 40%, #a9a9a9 70%, #6e6e6e); box-shadow: 0 .25em .5em rgba(0,0,0,.4); z-index: 3; }
 .vv--plusone .vv-clip::before { content: ""; position: absolute; left: 50%; top: .45em; width: .8em; height: .8em; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #9a9a9a 60%, #555); box-shadow: 0 .1em .2em rgba(0,0,0,.5); }
 .vv--plusone .vv-clip i { position: absolute; left: 50%; bottom: -.9em; width: 1.2em; height: 1.3em; transform: translateX(-50%); border: .28em solid #b9b9b9; border-top: 0; border-radius: 0 0 .6em .6em; }
-/* the card */
+
 .vv--plusone .vv-card { position: relative; border-radius: .9em; overflow: hidden; color: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; padding-top: 3.8em; min-height: 21.5em;
   background:
     linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / .55em .55em,
@@ -2034,42 +1808,37 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .vv--plusone .vv-plus span { font-family: var(--font-display); font-weight: var(--weight-display); font-size: .42em; letter-spacing: .08em; text-transform: uppercase; margin-top: .3em; }
 .vv--plusone .vv-cap { position: absolute; left: 50%; bottom: 1.3em; transform: translateX(-50%); white-space: nowrap; padding: .55em 1.2em; border-radius: 2em; background: var(--paper); border: .08em solid var(--paper-line); color: var(--paper-ink); box-shadow: 0 .2em .6em rgba(0,0,0,.08); font-family: var(--font-display); font-weight: var(--weight-display); font-size: .84em; letter-spacing: .14em; text-transform: uppercase; }
 
-/* ── THE STACK HERO — all five composed in one picture (16:9) ─────────────────── */
-/* ── "THIS IS WHAT YOU GET" — the five VIP items on one dark stage, one scale family (redone 2026-10-21).
-       Stage = 60em × 33.75em. Party screen centre-back; phone front-left; Recordings Vault front-centre;
-       +1 passes hanging top-right; workbook bottom-right; price badge bottom-left. ─ */
 .vv--stack { max-width: 1040px; margin-inline: auto; }
 .vv--stack > .vv__art { aspect-ratio: 60 / 35.13; font-size: calc(100cqw / 60); box-shadow: var(--shadow-lg);
   background: radial-gradient(80% 80% at 50% 0%, color-mix(in srgb, var(--accent) 16%, var(--paper)) 0%, var(--panel) 70%); }
 .vv--stack .vv-item { position: absolute; }
 .vv--stack .vv-item .vv__art { background: transparent; box-shadow: none; overflow: visible; border-radius: 0; }
 .vv--stack .vv-item .vv-tag { display: none; }
-/* party — the live room, centre back */
+
 .vv--stack .vv-item--party { left: 13.9em; top: 1.9em; width: 25.9em; z-index: 2; }
 .vv--stack .vv-item--party .vv__art { background: #1a1a1a; border-radius: .9em; overflow: hidden; box-shadow: 0 0 0 .14em #2c2c2c, 0 1.2em 2.4em rgba(0,0,0,.35); }
-/* pocket — the phone, front left */
+
 .vv--stack .vv-item--pocket { left: 3.69em; top: 5.6em; width: 11.4em; transform: rotate(-6deg); z-index: 3; }
 .vv--stack .vv-item--pocket .vv__art { background: none; padding: 0; aspect-ratio: auto; font-size: calc(100cqw / 19.4); }
 .vv--stack .vv-item--pocket .vv-floor, .vv--stack .vv-item--pocket .vv-ptitle { display: none; }
 .vv--stack .vv-item--pocket .vv-phone { margin: 0; }
-/* vault — the tablet, front centre */
+
 .vv--stack .vv-item--vault { left: 13.1em; top: 17.65em; width: 18.63em; transform: rotate(-2deg); z-index: 4; }
 .vv--stack .vv-item--vault .vv__art { background: #16171a; border-radius: .9em; overflow: hidden; box-shadow: 0 0 0 .14em #2c2c2c, 0 1.2em 2.4em rgba(0,0,0,.4); }
 .vv--stack .vv-item--vault :is(.vv-vtitle, .vv-forever, .vv-lbase, .vv-sheet, .vv-cap) { display: none; }
 .vv--stack .vv-item--vault .vv-laptop { inset: 0; width: auto; height: auto; padding: .5em; border-radius: .9em; box-shadow: none; }
-/* +1 — two passes hanging from the top edge, right */
+
 .vv--stack .vv-item--plusone { left: 39.29em; top: -1.67em; width: 12.6em; z-index: 4; }
 .vv--stack .vv-item--plusone .vv__art { aspect-ratio: 30 / 39.6; }
 .vv--stack .vv-item--plusone .vv-cap, .vv--stack .vv-item--plusone .vv-plus { display: none; }
-/* workbook — the hardcover book only, front right */
-/* workbook group — item sits at the stage origin, 30em wide, so its em = the stage em and the pieces use stage coordinates */
+
 .vv--stack .vv-item--workbook { left: -3.92em; top: -.4em; width: 30em; z-index: 3; pointer-events: none; }
 .vv--stack .vv-item--workbook .vv__art { aspect-ratio: auto; height: 1px; }
 .vv--stack .vv-item--workbook .vv-seal, .vv--stack .vv-item--workbook .vv-pen { display: none; }
 .vv--stack .vv-item--workbook .vv-map { left: 40.2em; top: 10.6em; transform: rotate(-4deg) scale(.76); transform-origin: top left; }
 .vv--stack .vv-item--workbook .vv-tool { left: 38.6em; top: 20.4em; transform: rotate(3deg) scale(.7); transform-origin: top left; }
 .vv--stack .vv-item--workbook .vv-book { left: 52.16em; top: 16.9em; width: 15.98em; height: 21.8em; transform: rotate(8deg) scale(.6); transform-origin: top left; }
-/* price badge */
+
 .vv--stack .vv-badge { position: absolute; left: 2.46em; bottom: 2.66em; z-index: 6; font-size: 1.15em; box-shadow: 0 .4em 1em rgba(0,0,0,.4); }
 @media (max-width: 640px) {
   .vv--stack > .vv__art { aspect-ratio: 4 / 5; font-size: calc(100cqw / 30); }
@@ -2080,28 +1849,21 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
   .vv--stack .vv-badge { left: 50%; transform: translateX(-50%); bottom: .7em; font-size: .9em; white-space: nowrap; }
 }
 .vv img.ph { border: 0; background: none; }
-/* mockup inside a benefit block: no extra frame, let the card shadow show */
+
 .cl-vipb__vis { aspect-ratio: auto; }
 .cl-vipb__vis .vv__art { box-shadow: var(--shadow-md); }
-/* stack hero in the showcase section */
+
 .cl-section .vv--stack { margin-top: var(--sp-4); margin-bottom: var(--sp-2); }
 
-/* real client images in the workbook sheets: the sheet takes the image's own height — nothing cropped (Matthew, 2026-10-22) */
 .vv--workbook .vv-map:has(> img.vv-map__in), .vv--workbook .vv-tool:has(> img.vv-tool__in) { height: auto; }
 .vv--workbook img.vv-map__in, .vv--workbook img.vv-tool__in { position: relative; inset: auto; display: block; width: 100%; height: auto; object-fit: contain; }
 
-/* Phase 2 short VIP page — Matthew's canvas nudges to its stack (P2 board, ported 2026-10-23; px at the 1040px stage, 1em = 17.33px) */
 @media (min-width: 641px) {
   .cl-showcase--short .vv--stack .vv-item--pocket { left: 3.35em; top: 4.21em; }
   .cl-showcase--short .vv--stack .vv-item--plusone { left: 41.71em; top: -.35em; width: 15.63em; }
   .cl-showcase--short .vv--stack .vv-item--workbook .vv-map { left: 39.46em; top: 9.98em; }
 }
 
-/* ═══ CFE V3 add-ons (PLAN-V3 Step 2, IMPROVEMENTS-LIST A1–A7) — Brand Kit tokens only, no colour of their own ═══ */
-
-/* A2 · ANIMATION — plays on the live page only. The small script v3-anim.js adds .v3-js to <html> and .in to each
-   block as it scrolls into view: sections fade up, panel items play one after another. Without the script (the
-   Design board, a page-builder preview, reduced motion) everything simply shows in its finished state. */
 @keyframes v3-rise { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: none; } }
 @keyframes v3-pop { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes v3-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -2120,7 +1882,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
     opacity: 1 !important; transform: none !important; animation: none !important; }
   .v3-cover__play, .v3-hero__play { animation: none; }
 }
-/* A1 · video cover — sits in a video spot until the real video is pasted in; also the video's thumbnail */
+
 .v3-cover { position: relative; width: 100%; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden;
   border-radius: inherit; text-align: left; font-family: var(--font-body); color: #fff;
   background: radial-gradient(120% 130% at 0% 0%, color-mix(in srgb, var(--brand) 34%, #121212) 0%, #121212 60%); }
@@ -2150,11 +1912,9 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-cover__play svg { width: 42%; height: 42%; margin-left: 8%; fill: var(--ink-on-brand, #fff); }
 .v3-cover--still .v3-cover__play { display: none; }
 
-/* A15 · monogram — the host's initials when there's no photo yet */
 .v3-mono { display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: var(--ink-on-brand, #fff);
   font-family: var(--font-display); font-weight: var(--weight-display); }
 
-/* the free hero: no video — the Event Magnet™ tool (in a real build: the client's own tool image, shown whole) */
 .v3-toolstage { position: relative; width: 100%; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden;
   border-radius: inherit; display: grid; place-items: center;
   background: radial-gradient(80% 90% at 50% 10%, color-mix(in srgb, var(--brand) 16%, var(--paper)) 0%, var(--panel) 75%); }
@@ -2164,7 +1924,6 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
   padding: 1cqw 2.2cqw; border-radius: 99px; background: var(--brand); color: var(--ink-on-brand, #fff);
   font-weight: 700; font-size: 1.6cqw; letter-spacing: .1em; text-transform: uppercase; }
 
-/* the tool sheet / document (also on the tablet in the product shot) — abstract lines, never invented data */
 .v3-tool { container-type: inline-size; background: #fff; color: #1f1f1f; border-radius: 2.2cqw;
   box-shadow: 0 3cqw 7cqw rgba(0,0,0,.22), 0 0 0 .3cqw rgba(0,0,0,.05); padding: 6cqw 6cqw 7cqw; text-align: left; font-family: var(--font-body); }
 .v3-tool__k { margin: 0; font-size: 3.4cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
@@ -2181,7 +1940,6 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
   font-size: 3.4cqw; font-weight: 700; line-height: 1; color: transparent; }
 .v3-tool__box.on { background: var(--pos); border-color: var(--pos); color: #fff; }
 
-/* A3 · animated panels — one per problem, they play as they scroll in */
 .v3-panel { width: 100%; border-radius: var(--r-md, 14px); overflow: hidden; background: var(--paper); color: var(--paper-ink);
   border: 1px solid var(--line); box-shadow: var(--shadow-md); text-align: left; font-family: var(--font-body); }
 .v3-panel__top { display: flex; align-items: center; gap: .6rem; padding: .7rem 1rem; border-bottom: 1px solid var(--line);
@@ -2192,7 +1950,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-panel__badge { margin-left: auto; padding: .25rem .65rem; border-radius: 99px; background: var(--brand-soft);
   color: var(--brand-deep, var(--brand)); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .v3-panel__body { padding: .9rem 1rem 1.1rem; }
-/* list */
+
 .v3-row { display: grid; grid-template-columns: 1.7rem 1fr auto 1.6rem; gap: .7rem; align-items: center; padding: .5rem 0;
   border-bottom: 1px solid var(--line); font-size: .85rem; }
 .v3-row:last-of-type { border-bottom: 0; }
@@ -2203,12 +1961,12 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-tick { width: 1.6rem; height: 1.6rem; border-radius: .45rem; display: grid; place-items: center; font-size: .85rem; font-weight: 700;
   background: var(--pos); color: #fff; border: 2px solid var(--pos); }
 .v3-more { margin: .6rem 0 0; font-size: .78rem; font-weight: 700; color: var(--ink-soft, inherit); }
-/* chat */
+
 .v3-msg { max-width: 86%; margin: 0 0 .55rem; padding: .6rem .8rem; border-radius: .9rem; font-size: .85rem; line-height: 1.4; }
 .v3-msg--you { margin-left: auto; background: var(--brand); color: var(--ink-on-brand, #fff); border-bottom-right-radius: .25rem; }
 .v3-msg--them { background: color-mix(in srgb, var(--paper-ink) 7%, var(--paper)); border-bottom-left-radius: .25rem; }
 .v3-msg small { display: block; margin-bottom: .2rem; font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
-/* timeline */
+
 .v3-tl { position: relative; height: .55rem; border-radius: 1rem; overflow: hidden; margin: .4rem 0 1rem;
   background: color-mix(in srgb, var(--paper-ink) 10%, transparent); }
 .v3-tl b { position: absolute; inset: 0; transform-origin: left; border-radius: 1rem;
@@ -2220,7 +1978,6 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-stage b { display: block; font-size: .82rem; }
 .v3-stage span { color: var(--ink-soft, inherit); }
 
-/* A4 · product shot — laptop (the video cover), tablet (stack item 2), phone (stack item 3), built from their files */
 .v3-shot { position: relative; width: 100%; aspect-ratio: 16 / 10; container-type: inline-size; margin: 0 0 var(--sp-4, 1.5rem);
   border-radius: var(--r-lg, 18px); overflow: hidden;
   background: radial-gradient(80% 90% at 50% 0%, color-mix(in srgb, var(--brand) 14%, var(--paper)) 0%, var(--panel) 78%); }
@@ -2242,10 +1999,6 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-phone__b { align-self: flex-start; width: 78%; height: 13cqw; border-radius: 6cqw 6cqw 6cqw 1.5cqw; background: #ececec; }
 .v3-phone__b--you { align-self: flex-end; width: 70%; border-radius: 6cqw 6cqw 1.5cqw 6cqw; background: var(--brand); }
 
-/* THE HERO VISUAL (Matthew, 2026-11-11) — one design for a free and a paid page. LEFT: the host photo, full height,
-   with only the host's name on it. RIGHT: everything else — the hook, the promise line, the tag and the client's real
-   Event Magnet™ tool image, shown whole. Nothing tilted, nothing laid over anything else. Free = the hero image.
-   Paid = the same picture as the video's thumbnail: a play button joins the tag row; pressing play goes into the video. */
 .v3-hero { position: relative; width: 100%; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden;
   border-radius: inherit; display: grid; grid-template-columns: 36% 1fr; grid-template-rows: minmax(0, 1fr); color: #fff; font-family: var(--font-body);
   background: radial-gradient(60% 85% at 70% 0%, color-mix(in srgb, var(--brand) 24%, #0f121a) 0%, #0f121a 72%), #0f121a; }
@@ -2271,12 +2024,12 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
   background: #fff; animation: v3-ring 2.4s ease-in-out infinite; }
 .v3-hero__play svg { width: 44%; height: 44%; margin-left: 8%; fill: #0f121a; }
 .v3-hero--still .v3-hero__play { display: none; }
-/* the tool: big, low in the frame, its bottom edge running off the bottom of the hero (the hero clips it) */
+
 .v3-hero__tool { flex: none; width: 56cqw; margin-top: .9cqw; }
 .v3-hero__tool img { display: block; width: 100%; height: auto; max-width: none; border-radius: .6cqw;
   box-shadow: 0 1.6cqw 3.6cqw rgba(0,0,0,.45); transform: rotate(var(--v3-tilt, -2.5deg)); transform-origin: 50% 0; }
 @media (prefers-reduced-motion: reduce) { .v3-hero__play { animation: none; } }
-/* panel variants used for a client's own steps */
+
 .v3-opt { display: grid; grid-template-columns: 1fr auto; gap: .7rem; align-items: center; padding: .65rem .8rem; margin-bottom: .5rem;
   border: 1px solid var(--line); border-radius: .7rem; font-size: .85rem; }
 .v3-opt b { display: block; font-size: .92rem; }
@@ -2288,7 +2041,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-math b { font-family: var(--font-display); font-weight: var(--weight-display); font-size: 1.05rem; white-space: nowrap; }
 .v3-note { margin: .8rem 0 0; padding: .6rem .8rem; border-radius: .6rem; background: var(--brand-soft); font-size: .82rem; font-weight: 700; }
 .v3-msg--was { text-decoration: line-through; opacity: .55; }
-/* the product shot's tablet showing a real image, and the phone showing a list */
+
 .v3-tablet--img { width: 34cqw; top: 13cqw; }
 .v3-tablet--img img { display: block; width: 100%; height: auto; border-radius: 1.2cqw; }
 .v3-phone__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .65cqw; }
@@ -2298,7 +2051,6 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-phone__list li.on i { background: var(--brand); color: var(--ink-on-brand, #fff); }
 .v3-phone__list li.on { font-weight: 700; color: #111; }
 
-/* the laptop in the product shot: the live session itself (the host on screen, LIVE, the event name) */
 .v3-live { position: relative; aspect-ratio: 16 / 9; border-radius: .6cqw; overflow: hidden; background: #0f121a; }
 .v3-live img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .v3-live::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(transparent, rgba(8,10,16,.85)); }
@@ -2307,10 +2059,6 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-live__t { position: absolute; left: 2.2cqw; right: 2.2cqw; bottom: 1.8cqw; z-index: 2; margin: 0; color: #fff; text-align: left;
   font-family: var(--font-display); font-weight: var(--weight-display); font-size: 2.3cqw; line-height: 1.1; }
 
-/* A4 · PRODUCT SHOT v2 — modelled on the Customer Magnet hero-kit layout (Matthew, 2026-11-11): laptop in the centre
-   (the approved hero = the video thumbnail), 2–4 guides fanned out behind on both sides, the tablet (the system) at
-   bottom left, the phone (the buyer's week) at right. Floats on the page above the price box, wider than it.
-   Brand Kit tokens only. */
 .v3-shotwrap { width: min(1060px, calc(100vw - 48px)); margin: 0 0 var(--sp-5, 2.25rem) calc(50% - min(530px, calc(50vw - 24px))); }
 .v3-ps { --d: #0f121a; --hi: color-mix(in srgb, var(--brand) 62%, #fff); container-type: inline-size; position: relative;
   aspect-ratio: 2 / 1; text-align: left; font-family: var(--font-body); }
@@ -2372,26 +2120,23 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-ps .v3-gd.r1 .gb, .v3-ps .v3-gd.r2 .gb { text-align: right; }
 .v3-ps .v3-gd.r1 .gb small::after, .v3-ps .v3-gd.r2 .gb small::after { margin-left: auto; }
 .cfe-v3 .v3-ps img { box-shadow: none; }
-/* the tablet shows the client's Event Magnet™ tool itself */
+
 .v3-ps .v3-tab .scr.img { padding: 0; display: block; background: #fff; }
 .v3-ps .v3-tab .scr.img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-/* the laptop shows the video cover: the host + the big promise only (no tool, no tag) */
+
 .v3-hero--cover .v3-hero__row, .v3-hero--cover .v3-hero__tool { display: none; }
-/* the laptop cover mirrors the hero: promise on the LEFT, the host on the RIGHT, fading the other way */
+
 .v3-hero--cover { grid-template-columns: 1fr 40%; }
 .v3-hero--cover .v3-hero__host { order: 2; }
 .v3-hero--cover .v3-hero__host img { -webkit-mask-image: linear-gradient(270deg, #000 52%, rgba(0,0,0,.55) 78%, transparent 100%);
   mask-image: linear-gradient(270deg, #000 52%, rgba(0,0,0,.55) 78%, transparent 100%); }
-.v3-hero--cover .v3-hero__name { left: 3cqw; right: auto; text-align: left; }   /* clear of the phone, which overlaps the laptop's right edge */
+.v3-hero--cover .v3-hero__name { left: 3cqw; right: auto; text-align: left; }   
 .v3-hero--cover .v3-hero__right { order: 1; justify-content: flex-start; align-items: flex-start; text-align: left; padding: 7cqw 3cqw 3cqw 5.5cqw; gap: 1.4cqw;
   background: radial-gradient(70% 80% at 0% 50%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 70%); }
-/* the promise sits in the top half: the tablet overlaps the laptop's lower left in the product shot */
+
 .v3-hero--cover .v3-hero__hook { font-size: 4.7cqw; text-wrap: pretty; }
 .v3-hero--cover .v3-hero__sub { font-size: 1.9cqw; }
 
-/* B11 · VIDEO COVER on every page after the front page (PLAN-V3 Step 3) — the approved cover design: the page's
-   headline on the left with a play button and the video's label, the host on the right. Sits in the page's own video
-   spot (.cl-video) until the real video is pasted in, and doubles as its thumbnail. */
 .v3-hero--video .v3-hero__row { display: flex; }
 .v3-hero--video .v3-hero__right { justify-content: center; padding: 3cqw 3cqw 3cqw 5.5cqw; gap: 2cqw; }
 .v3-hero--video .v3-hero__hook { font-size: 4.6cqw; }
@@ -2400,10 +2145,6 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-hero img { box-shadow: none !important; }
 .cl-video > .v3-hero { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
 
-/* UPSELL HEADER (Matthew's snapshot, 2026-11-11) — every page that sells after the front page: the red "do not close"
-   bar, the three-step progress bar (Checkout ✓ · Almost complete… · Complete), one headline, the video, then the
-   "To access your purchase" line. Nothing else above the video; no countdowns. Warning red is the one fixed colour
-   (the warning-red role), the same under every Brand Kit. */
 @keyframes v3-stripes { to { background-position: 40px 0; } }
 .v3-warn { background: #e81313; color: #fff; text-align: center; font-family: var(--font-body); font-size: 15px; line-height: 1.4; padding: 12px 16px; }
 .v3-warn b { font-weight: 800; }
@@ -2419,8 +2160,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-access { margin: 18px auto 0; max-width: 36rem; text-align: center; font-size: 17px; line-height: 1.45; color: var(--ink-soft); }
 .v3-access b { color: #e81313; }
 @media (prefers-reduced-motion: reduce) { .v3-prog__now { animation: none; } }
-/* CONFIRMATION HEADER (Matthew's second snapshot) — the progress bar complete and green, a pill, a two-tone headline,
-   one instruction line ending "watch this short message", then the video. No red bar. */
+
 .v3-prog--complete span { background: color-mix(in srgb, var(--pos) 88%, #000); text-align: center; }
 .v3-prog--complete span:nth-child(2) { background: var(--pos); }
 .v3-prog--complete span:nth-child(3) { background: color-mix(in srgb, var(--pos) 80%, #fff); color: #fff; }
@@ -2429,8 +2169,6 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
   font-family: ui-monospace, "Roboto Mono", Menlo, monospace; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .v3-confirm-hero .cl-h1 .v3-hl { display: block; color: var(--brand); }
 
-/* BRAND HEADER + VIDEO THUMBNAIL v2 (Matthew's examples 3 + 4, 2026-11-11) — supersedes the red progress bar above.
-   Red stays only on the "do not close" bar. */
 .v3-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 22px auto 0; font-family: var(--font-display);
   font-weight: var(--weight-display); font-size: 20px; line-height: 1; color: var(--ink); }
 .v3-logo i { width: 34px; height: 34px; border-radius: 9px; background: var(--brand); color: var(--ink-on-brand, #fff); display: grid; place-items: center;
@@ -2447,8 +2185,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-upsell-hero .cl-h1 { max-width: 22ch; }
 .v3-upsell-hero .cl-h1 .v3-hl, .v3-confirm-hero .cl-h1 .v3-hl { display: inline; color: var(--brand); }
 .v3-access b { color: var(--ink); }
-/* the video thumbnail v2: dark ground with a faint grid and a brand glow · chip, two-tone title, one line, "— with
-   [host]" on the left · the host in a framed card on the right with a small white badge · play in the middle */
+
 .v3-vc { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; border-radius: inherit; color: #fff; text-align: left;
   font-family: var(--font-body);
   background: radial-gradient(55% 75% at 76% 50%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
@@ -2477,14 +2214,11 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-vc__play svg { width: 38%; height: 38%; margin-left: 8%; fill: #111; }
 .v3-vc img { box-shadow: none !important; }
 
-/* ONE-CLICK UPSELL (decision 13) — a paid event's VIP page and every offer after it: no order form, one Yes button
-   charged to the card they just used (AI Studio's one-click upsell block replaces this box), plus No thanks. */
 .v3-oneclick { max-width: 560px; margin: 18px auto 10px; padding: 22px 22px 16px; text-align: center; border-radius: var(--r-md, 14px);
   border: 2px dashed color-mix(in srgb, var(--brand) 35%, transparent); background: color-mix(in srgb, var(--brand) 4%, var(--paper, #fff)); }
 .v3-oneclick .cl-cta { width: 100%; }
 .v3-oneclick small { display: block; margin-top: 12px; font-size: 12px; letter-spacing: .03em; color: var(--ink-faint, var(--ink-soft)); }
 
-/* A5 · icons on stack rows and deliverables */
 .v3-ic { flex: none; width: 2.1rem; height: 2.1rem; border-radius: .6rem; display: inline-grid; place-items: center;
   background: var(--brand-soft); vertical-align: middle; }
 .v3-ic svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: var(--brand-deep, var(--brand)); stroke-width: 2;
@@ -2495,32 +2229,23 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .cfe-v3 .v3-cover img, .cfe-v3 .v3-shot img, .cfe-v3 .v3-hero__host img { box-shadow: none; }
 .v3-iconlist li::before { display: none !important; content: none !important; }
 
-/* A6 · results-vary line (health, money, legal niches) · A7 · the "why so low" line under the price */
 .v3-rv { margin: calc(var(--sp-2, .6rem) * -1) 0 0; font-size: .8rem; color: var(--ink-faint, var(--ink-soft)); }
 .v3-why { margin: var(--sp-3, 1rem) auto 0; max-width: 34rem; text-align: center; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
 .v3-why strong { color: var(--ink); }
 
-/* ═══ CFE V3 page rules (2026-11-11) — loads after v3-addons.css. Brand Kit tokens only; the few fixed values are
-   Matthew's own hand edits on the board. ═════════════════════════════════════════════════════════════════════ */
-
-/* placeholder for a photo inside a V3 piece (hero, thumbnail, product shot) until the client's file goes in —
-   a filled slot is a plain <img>, never this class */
 .v3-slot { display: grid; place-items: center; width: 100%; height: 100%; min-height: 6rem; padding: .5em; text-align: center;
   background: var(--panel, #d9d9de); color: var(--ink-soft, #555); font-family: var(--font-mono, monospace); font-size: 12px; line-height: 1.3; }
 .v3-hero__host .v3-slot { position: absolute; inset: 0; }
 .v3-hero__tool .v3-slot { aspect-ratio: 4 / 3; height: auto; border-radius: .6cqw; }
 
-/* the registration hero — Matthew's edits on P4 (11 Nov): short eyebrow as a white pill, airier lede, space above
-   the hero button and the hero proof line */
 .v3-reg > .cl-container > .cl-eyebrow { font-size: 16px; border-radius: 28px; background-color: #ffffff; box-shadow: 0px 2px 8px 0px #00000033; }
 .v3-reg .cl-lede { line-height: 1.6; }
 .v3-reg .cl-hero__cta .cl-cta[data-cfe-cta="hero"], .v3-reg .cl-hero__cta > .cl-cta:first-of-type { margin-top: 15px; }
 .v3-reg .cl-hero__cta .cl-proofline { margin-top: 1.1rem; }
 
-/* PAID = video-led (Matthew, 11 Nov): the stacked hero — headline, the video full width, then the lede and button */
 .v3-reg:not([data-layout]) .cl-hero__media { max-width: 980px; margin: var(--sp-5) auto var(--sp-5); }
 .v3-reg:not([data-layout]) .cl-lede { max-width: 52ch; margin-inline: auto; }
-.v3-reg:not([data-layout]) .cl-hero__media .v3-hero__name { bottom: max(8.5cqw, 48px); }   /* clear of the player bar */
+.v3-reg:not([data-layout]) .cl-hero__media .v3-hero__name { bottom: max(8.5cqw, 48px); }   
 .v3-pbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; align-items: center; gap: 14px; padding: 12px 18px;
   background: linear-gradient(to top, rgba(0,0,0,.82), rgba(0,0,0,.55)); color: #fff; font-size: 14px; font-weight: 700; }
 .v3-pbar svg { width: 18px; height: 18px; fill: #fff; stroke: #fff; stroke-width: 0; display: block; }
@@ -2531,18 +2256,15 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-pbar__track i { display: block; width: 3%; height: 100%; background: var(--brand); }
 @media (max-width: 640px) { .v3-pbar { padding: 8px 10px; gap: 8px; font-size: 12px; } .v3-pbar__btn { width: 26px; height: 26px; } }
 
-/* MEET YOUR HOSTS (one section with a co-host, Matthew 11 Nov): the photo of both on the left, 481 px wide */
 .v3-hosts .cl-imgslot--tall { object-position: 50% 12%; }
 @media (min-width: 860px) { .v3-hosts .cl-host { grid-template-columns: 481px 1fr; } }
 
-/* ═══ PASS™ "What's this worth?" — the high-value positioning (Matthew, 2026-11-13). Four beats: value stack → cost of
-   waiting → the return + ladder → ask, risk reversal, button. Brand Kit tokens only. ═══════════════════════════════════ */
 .v3-worth .cl-container { max-width: 880px; }
 .v3-worth__lede { max-width: 56ch; margin: var(--sp-2) auto var(--sp-5); }
 .v3-worth__k { margin: 0 0 var(--sp-3); font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .v3-worth__card { margin: 0 auto var(--sp-5); padding: clamp(20px, 4vw, 40px); background: var(--paper); color: var(--paper-ink); border: 1px solid var(--paper-line, var(--line));
   border-top: 5px solid var(--accent); border-radius: 18px; box-shadow: var(--shadow-lg); text-align: left; }
-/* 07a value stack */
+
 .v3-worth__rows { list-style: none; margin: 0; padding: 0; }
 .v3-worth__rows li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); padding: 14px 0; border-bottom: 1px dashed var(--paper-line, var(--line));
   font-family: var(--font-body); font-size: var(--fs-1); line-height: 1.4; }
@@ -2554,7 +2276,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-worth__today span { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--fs-1); }
 .v3-worth__today b { margin-left: auto; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--fs-4); line-height: 1; color: var(--pos); }
 .v3-worth__today small { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--paper-soft); }
-/* 07b cost of waiting (dark band) */
+
 .v3-worth__wait { margin: 0 auto var(--sp-5); padding: clamp(22px, 4vw, 40px); border-radius: 18px; background: var(--canvas); color: var(--ink); text-align: left; box-shadow: var(--shadow-lg); }
 .v3-worth__wait .v3-worth__k { color: color-mix(in srgb, var(--neg) 45%, #ffffff); }
 .v3-worth__wait .cl-body { margin: 0 0 var(--sp-4); font-size: var(--fs-1); }
@@ -2562,7 +2284,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-worth__tiles div { padding: 18px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--neg) 45%, transparent); background: color-mix(in srgb, var(--neg) 12%, transparent); }
 .v3-worth__tiles span { display: block; font-family: var(--font-body); font-size: var(--fs--1); color: var(--ink-soft); }
 .v3-worth__tiles b { display: block; margin-top: 6px; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--fs-2); line-height: 1.1; color: color-mix(in srgb, var(--neg) 40%, #ffffff); }
-/* 07c the return + ladder */
+
 .v3-worth__vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--sp-3); align-items: center; }
 .v3-worth__gain, .v3-worth__cost { padding: 20px; border-radius: 14px; }
 .v3-worth__gain { background: var(--paper-ink); color: var(--paper); }
@@ -2581,7 +2303,7 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
 .v3-worth__ladder span { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--paper-soft); }
 .v3-worth__ladder b { display: block; margin: 4px 0; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--fs-2); color: var(--paper-ink); }
 .v3-worth__ladder small { font-family: var(--font-body); font-size: var(--fs--1); color: var(--pos); font-weight: 700; }
-/* 07d ask, risk reversal, button */
+
 .v3-worth__close { max-width: 62ch; margin: 0 auto var(--sp-4); text-align: left; }
 .v3-worth__close .cl-body { margin: 0 0 var(--sp-2); }
 .v3-worth__ask { padding: 16px 20px; border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); border-radius: 0 12px 12px 0; font-size: var(--fs-1); }
@@ -2594,15 +2316,12 @@ span.cl-face { background-color: color-mix(in srgb, var(--accent) 14%, var(--pap
   .v3-worth__today b { margin-left: 0; }
 }
 
-/* ═══ PASS™ deliverable mockup — "Here's what's in your report" (Matthew, 2026-11-13). Three sheets on a light stage, drawn
-   from the client's words and Brand Kit; the client's Magic Formula™ image (system-diagram) is the centre sheet; a real report
-   image (pass-deliverable) replaces the whole stage. Sizes in cqw so it scales like a picture. ════════════════════════════ */
 .v3-deliv { container-type: inline-size; position: relative; width: 100%; max-width: 980px; aspect-ratio: 16 / 9.4; margin: var(--sp-4) auto var(--sp-5);
   border-radius: 18px; background: var(--paper, #faf7f2); overflow: hidden; box-shadow: var(--shadow-lg); }
 img.v3-deliv { display: block; height: auto; aspect-ratio: auto; object-fit: contain; }
 .v3-deliv > div, .v3-deliv > img.v3-deliv__sys { position: absolute; border-radius: .9cqw; box-shadow: 0 2.2cqw 4.5cqw rgba(0,0,0,.28); }
 .v3-deliv p { margin: 0; }
-/* left: the report cover */
+
 .v3-deliv__cover { left: 3%; top: 7%; width: 33%; height: 86%; transform: rotate(-7deg); padding: 4cqw 3.4cqw; background: var(--paper-ink, #1d2440);
   color: var(--paper, #fff); display: flex; flex-direction: column; gap: 1.1cqw; background-image: linear-gradient(160deg, rgba(255,255,255,.06), rgba(0,0,0,.18)); }
 .v3-deliv__kick { font-family: var(--font-mono); font-size: 1.05cqw; letter-spacing: .16em; text-transform: uppercase; color: var(--highlight, var(--accent)); }
@@ -2613,7 +2332,7 @@ img.v3-deliv { display: block; height: auto; aspect-ratio: auto; object-fit: con
 .v3-deliv__field + .v3-deliv__field { margin-top: 0 !important; }
 .v3-deliv__field i { flex: 1; border-bottom: 1px solid currentColor; opacity: .6; }
 .v3-deliv__by { margin-top: 1.6cqw !important; font-family: var(--font-body); font-size: 1.05cqw; opacity: .75; }
-/* right: the plan sheet */
+
 .v3-deliv__plan { right: 2.5%; top: 5%; width: 30%; height: 82%; transform: rotate(6deg); padding: 3cqw 2.6cqw; background: #fff; color: var(--paper-ink, #222); }
 .v3-deliv__plank { font-family: var(--font-mono); font-size: .95cqw; letter-spacing: .14em; text-transform: uppercase; color: var(--paper-soft, #777); }
 .v3-deliv__plant { margin: .6cqw 0 1.6cqw !important; font-family: var(--font-display); font-weight: var(--weight-display); font-size: 2.2cqw; line-height: 1.1; }
@@ -2624,7 +2343,7 @@ img.v3-deliv { display: block; height: auto; aspect-ratio: auto; object-fit: con
   border: 1.5px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 1cqw; }
 .v3-deliv__rows span { flex: 1; font-weight: 700; }
 .v3-deliv__rows em { flex: none; font-style: normal; font-size: .95cqw; color: var(--paper-soft, #777); }
-/* centre: the client's Magic Formula™ sheet (drawn stand-in until the real image goes in) */
+
 .v3-deliv__sys { left: 31%; top: 33%; width: 38%; height: 60%; z-index: 2; background: #fff; padding: 2.4cqw; display: flex; flex-direction: column; gap: 1.4cqw; }
 img.v3-deliv__sys { padding: 0; object-fit: contain; background: #fff; }
 .v3-deliv__syst { font-family: var(--font-display); font-weight: var(--weight-display); font-size: 2cqw; color: var(--paper-ink, #222); }
@@ -2638,30 +2357,26 @@ img.v3-deliv__sys { padding: 0; object-fit: contain; background: #fff; }
 .v3-deliv__sysbar { padding: .9cqw 1.2cqw; border-radius: .5cqw; background: var(--paper-ink, #222); color: var(--paper, #fff); font-family: var(--font-body);
   font-size: 1.1cqw; font-weight: 700; text-align: center; }
 
-/* ═══ VIP confirmation · the +1 invite form (Matthew, 2026-11-13: "a mock form for the invite to happen in the page — Name,
-   Email and Mobile"). Shows until the client's GHL form link replaces it. ═══════════════════════════════════════════════ */
 .v3-plusone { max-width: 560px; margin-top: var(--sp-3); padding: clamp(16px, 2.5vw, 24px); border-radius: 16px; background: var(--paper);
   color: var(--paper-ink); border: 1px solid var(--paper-line, var(--line)); box-shadow: var(--shadow-md); }
 .v3-plusone .cl-field { margin-bottom: 10px; background: #fff; color: var(--paper-ink); border-color: var(--paper-line, var(--line)); }
 .v3-plusone .cl-btn { width: 100%; margin-top: 4px; background: var(--brand); color: var(--ink-on-brand, #fff); }
 .v3-plusone .cl-fine { margin: 10px 0 0; text-align: center; }
 
-/* ═══ V3.1 kit rules (Matthew, 2026-11-14 — lessons from the Mother Malia build) ═══════════════════════════════════════════ */
-/* form fields always stacked, one per line — never side by side */
 .cl-form__row { grid-template-columns: 1fr; gap: 0; }
-/* short lines stay on one line on desktop; they wrap only on phones */
+
 @media (min-width: 760px) {
   .v3-access { max-width: none; white-space: nowrap; }
   .cl-h2--center { max-width: none; text-wrap: balance; }
 }
 .v3-worth__tiles b { white-space: nowrap; font-size: clamp(18px, 2.2vw, 22px); }
-/* registration letter: the text wraps around each story photo on desktop (image first in the markup, floated, alternating) */
+
 @media (min-width: 760px) {
   .cl-storypair, .cl-storypair--flip { display: flow-root; }
   .cl-storypair .cl-storypair__img { float: left; width: 300px; max-width: none; margin: 6px 36px 14px 0; }
   .cl-storypair--flip .cl-storypair__img { float: right; margin: 6px 0 14px 36px; }
 }
-/* replay: the branded video mockup (host photo, event name, "full replay · available …", play button, player bar) */
+
 .v3-rep { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; border-radius: inherit; background: var(--paper-ink, #111); color: #fff; }
 .v3-rep > .v3-slot, .v3-rep > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .v3-rep::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.05) 75%); }
@@ -2675,13 +2390,6 @@ img.v3-deliv__sys { padding: 0; object-fit: contain; background: #fff; }
 .v3-rep__play svg { width: 4cqw; height: 4cqw; margin-left: .6cqw; fill: var(--paper-ink, #111); }
 .cl-replay__video .v3-pbar { z-index: 3; }
 
-
-
-/* ═══ CFE V3 · live-page responsive fixes (2026-11-19) — appended to every exported page by from-dc.py, after the
-   board's own CSS. The board is laid out at desktop width and carries hand-set pixel sizes and positions; these
-   rules undo them below desktop so nothing spills off a tablet or phone. No colour, no copy. ═══════════════════ */
-
-/* Tablet + phone: hand-set widths wrap; the solution stack (roadmap image + script card + slides card) stacks */
 @media (max-width: 1199px) {
   .cfe-page .cl-eyebrow, .cfe-page .cl-lede, .cfe-page .cl-pullquote { width: auto !important; height: auto !important; }
   .cfe-page .cl-eyebrow, .cfe-page .cl-lede { max-width: 100% !important; }
@@ -2691,23 +2399,19 @@ img.v3-deliv__sys { padding: 0; object-fit: contain; background: #fff; }
   .cfe-page .rs-paper--back { display: contents !important; }
   .cfe-page .rs-slide--b1, .cfe-page .rs-slide--b2 { display: none !important; }
   .cfe-page .rs-card .rs-cap { order: 9; align-self: center; margin: 16px 0 0 !important; }
-  /* 2026-11-23 (Mother Malia): host-card quote given a pixel width on the board; a heading forced onto one line
-     (nowrap + max-content, centred with left:50%/translateX) — both spilled off the phone */
+  
   .cfe-page .cl-hostcard__quote { width: auto !important; max-width: 100% !important; }
   .cfe-page .cl-h2[style*="nowrap"] { white-space: normal !important; width: auto !important; max-width: 100% !important; left: auto !important; transform: none !important; text-align: center; }
 }
 
-/* Phone: the two VIP passes fit the screen · footer logo centred · an odd last AI-tool logo sits in the middle */
 @media (max-width: 760px) {
   .cfe-page .cl-vipb__vis > .vv--plusone { width: 100% !important; max-width: 453px; height: auto !important; aspect-ratio: 453 / 604; margin-inline: auto; }
   .cfe-page .cl-footer .cl-logo-img { display: block; margin-left: auto; margin-right: auto; }
   .cfe-page .ai-grid > .ai-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  /* 2026-11-23 (Tina Schaaf): a VIP block image with a pixel width (12-philosophy, 445px) stretched the one-column
-     1fr track past the phone screen — the track may shrink below its content */
+  
   .cfe-page .cl-vipb { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Small phone: the four close cards go one per row, icon on the right, so the "Close sequence" pill fits */
 @media (max-width: 560px) {
   .cfe-page .spai-cgrid { grid-template-columns: minmax(0, 1fr); }
   .cfe-page .spai-close { position: relative; padding-right: 96px; }
@@ -2731,8 +2435,8 @@ img.v3-deliv__sys { padding: 0; object-fit: contain; background: #fff; }
     <div class="cl-video cl-hero__media cl-pass__video" data-cfe-media="pass-video"><div class="v3-vc" role="img" aria-label="Video from Dagmar Khan"><div class="v3-vc__txt"><span class="v3-vc__chip">● One more step</span><p class="v3-vc__ttl">Your Personal Plan,<em>Mapped With Dagmar</em></p><p class="v3-vc__line">Watch this before your confirmation</p><p class="v3-vc__with">with <b>Dagmar Khan</b></p></div><span class="v3-vc__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span><div class="v3-vc__card"><img src="https://icoachlaunch.github.io/funnel-previews/dagmar-khan/phase-3/img/host-avatar-60df5e.jpg" alt=""></div><div class="v3-vc__badge"><b>+</b><span>The next step</span></div></div></div>
     <p class="v3-access"><b>To Access Your <span>Seat</span>:</b> Please watch this short message from Dagmar right now</p>
     <div class="cl-cta-stack">
-      <a class="cl-cta" href="#checkout"><span class="cl-cta__main">Yes — Book My Strategy Session — €297</span><span class="cl-cta__sub">Pay now · book your session right after the masterclass</span></a>
-      <p class="cl-center"><a class="cl-decline" href="4a-vip-confirmation.html">No thanks, Dagmar. I understand this is the only time the Superfan Ecosystem™ Strategy Session is offered at €297… I'll figure it out on my own. Take me to my VIP confirmation.</a></p>
+      <a class="cl-cta" href="#checkout"><span class="cl-cta__main">Yes — Book My Strategy Session — €297</span></a>
+      <p class="cl-center"><a class="cl-decline" href="/vip-confirmed">No thanks, Dagmar. I understand this is the only time the Superfan Ecosystem™ Strategy Session is offered at €297… I'll figure it out on my own. Take me to my VIP confirmation.</a></p>
     </div>
   </div>
 </header>
@@ -2754,7 +2458,7 @@ img.v3-deliv__sys { padding: 0; object-fit: contain; background: #fff; }
       <li class="cl-task"><div class="cl-task__head"><p class="cl-task__kicker">Step</p><h3 class="cl-task__title">Your written report</h3></div><p class="cl-task__body">Your Superfan Ecosystem™ Audit in your inbox within 48 hours, so nothing from the session gets lost.</p></li>
     </ol>
     <div class="cl-cta-stack">
-      <a class="cl-cta" href="#checkout"><span class="cl-cta__main">Yes — Book My Strategy Session — €297</span><span class="cl-cta__sub">Pay now · book your session right after the masterclass</span></a>
+      <a class="cl-cta" href="#checkout"><span class="cl-cta__main">Yes — Book My Strategy Session — €297</span></a>
     </div>
   </div>
 </section>
@@ -2811,8 +2515,8 @@ img.v3-deliv__sys { padding: 0; object-fit: contain; background: #fff; }
       </div>
     </div>
     <div class="cl-cta-stack">
-      <a class="cl-cta" href="#checkout"><span class="cl-cta__main">Yes — Book My Strategy Session — €297</span><span class="cl-cta__sub">Pay now · book your session right after the masterclass</span></a>
-      <p class="cl-center"><a class="cl-decline" href="4a-vip-confirmation.html">No thanks, Dagmar. I understand this is the only time the Superfan Ecosystem™ Strategy Session is offered at €297… I'll figure it out on my own. Take me to my VIP confirmation.</a></p>
+      <a class="cl-cta" href="#checkout"><span class="cl-cta__main">Yes — Book My Strategy Session — €297</span></a>
+      <p class="cl-center"><a class="cl-decline" href="/vip-confirmed">No thanks, Dagmar. I understand this is the only time the Superfan Ecosystem™ Strategy Session is offered at €297… I'll figure it out on my own. Take me to my VIP confirmation.</a></p>
     </div>
   </div>
 </section>
@@ -2867,8 +2571,8 @@ img.v3-deliv__sys { padding: 0; object-fit: contain; background: #fff; }
       <p class="cl-body"><strong>Worth noting:</strong> your €297 is credited in full towards the Superfan Ecosystem™ Accelerator if you decide to join, and your Audit is yours to keep either way.</p>
     </div>
     <div class="cl-cta-stack">
-      <a class="cl-cta" href="#checkout"><span class="cl-cta__main">Yes — Book My Strategy Session — €297</span><span class="cl-cta__sub">Pay now · book your session right after the masterclass</span></a>
-      <p class="cl-center"><a class="cl-decline" href="4a-vip-confirmation.html">No thanks, Dagmar. I understand this is the only time the Superfan Ecosystem™ Strategy Session is offered at €297… I'll figure it out on my own. Take me to my VIP confirmation.</a></p>
+      <a class="cl-cta" href="#checkout"><span class="cl-cta__main">Yes — Book My Strategy Session — €297</span></a>
+      <p class="cl-center"><a class="cl-decline" href="/vip-confirmed">No thanks, Dagmar. I understand this is the only time the Superfan Ecosystem™ Strategy Session is offered at €297… I'll figure it out on my own. Take me to my VIP confirmation.</a></p>
     </div>
     <p class="cl-fine v3-worth__fine">An illustration of the math using Dagmar's own figures — not a promise of income. Results vary.</p>
   </div>
@@ -2876,11 +2580,14 @@ img.v3-deliv__sys { padding: 0; object-fit: contain; background: #fff; }
 
 <section class="cl-section cl-section--panel" data-cfe="08-proof">
   <div class="cl-container">
-    <h2 class="cl-h2 cl-h2--center">What people say after their Superfan Ecosystem™ Strategy Session</h2>
+    <h2 class="cl-h2 cl-h2--center">What people saying about Superfan Ecosystem™&nbsp;</h2>
     <div class="cl-grid cl-grid--3">
       <figure class="cl-quote cl-testimonial"><p class="cl-quote__text">“In just a one hour session with Dagmar, I genuinely changed how I understand my own work. I left our conversation with so much more clarity about my purpose and how to position myself.”</p><figcaption class="cl-quote__by"><img class="cl-avatar" src="https://icoachlaunch.github.io/funnel-previews/dagmar-khan/phase-3/img/testimonial-4-da27fc.jpg" alt="Photo of Anna Kashner" data-cfe-media="pass-testimonial-1"><span><span class="cl-quote__name">Anna Kashner</span><br>Bolster Coaching</span></figcaption><p class="cl-stars" aria-label="5 out of 5 stars">★★★★★</p></figure>
-      <figure class="cl-quote cl-testimonial"><p class="cl-quote__text">“<mark class="cl-mark" data-cfe-missing="PASS_TESTIMONIAL_2">[CLIENT TO SUPPLY: PASS_TESTIMONIAL_2]</mark>”</p><figcaption class="cl-quote__by"><span class="cl-avatar" data-cfe-media="pass-testimonial-2" role="img" aria-label="Photo of CLIENT-TO-SUPPLY-PASS_TESTIMONIAL_2_NAME">photo</span><span><span class="cl-quote__name"><mark class="cl-mark" data-cfe-missing="PASS_TESTIMONIAL_2_NAME">[CLIENT TO SUPPLY: PASS_TESTIMONIAL_2_NAME]</mark></span><br><mark class="cl-mark" data-cfe-missing="PASS_TESTIMONIAL_2_SOURCE">[CLIENT TO SUPPLY: PASS_TESTIMONIAL_2_SOURCE]</mark></span></figcaption><p class="cl-stars" aria-label="5 out of 5 stars">★★★★★</p></figure>
-      <figure class="cl-quote cl-testimonial"><p class="cl-quote__text">“<mark class="cl-mark" data-cfe-missing="PASS_TESTIMONIAL_3">[CLIENT TO SUPPLY: PASS_TESTIMONIAL_3]</mark>”</p><figcaption class="cl-quote__by"><span class="cl-avatar" data-cfe-media="pass-testimonial-3" role="img" aria-label="Photo of CLIENT-TO-SUPPLY-PASS_TESTIMONIAL_3_NAME">photo</span><span><span class="cl-quote__name"><mark class="cl-mark" data-cfe-missing="PASS_TESTIMONIAL_3_NAME">[CLIENT TO SUPPLY: PASS_TESTIMONIAL_3_NAME]</mark></span><br><mark class="cl-mark" data-cfe-missing="PASS_TESTIMONIAL_3_SOURCE">[CLIENT TO SUPPLY: PASS_TESTIMONIAL_3_SOURCE]</mark></span></figcaption><p class="cl-stars" aria-label="5 out of 5 stars">★★★★★</p></figure>
+      <figure class="cl-quote cl-testimonial"><p class="cl-quote__text">“I now have the foundations for upsells, increased lifetime client value, and fostering deep client relationships in place. I wouldn't have been where I am if it wasn't for Dagmar.”</p><figcaption class="cl-quote__by"><img class="cl-avatar" src="https://icoachlaunch.github.io/funnel-previews/dagmar-khan/phase-3/img/testimonial-1-0dcd4f.jpg" alt="Photo of Elina Munter" data-cfe-media="pass-testimonial-2"><span><span class="cl-quote__name">Elina Munter</span><br>Founder of Yoni Academy, Sweden</span></figcaption><p class="cl-stars" aria-label="5 out of 5 stars">★★★★★</p></figure>
+      <figure class="cl-quote cl-testimonial"><p class="cl-quote__text">“What I got is something that is ready to go to market, serve my clients and support a much clearer path for their success. Everything Dagmar touches is elevated.”</p><figcaption class="cl-quote__by"><img class="cl-avatar" src="https://icoachlaunch.github.io/funnel-previews/dagmar-khan/phase-3/img/testimonial-2-810dbc.jpg" alt="Photo of Alli Mang" data-cfe-media="pass-testimonial-3"><span><span class="cl-quote__name">Alli Mang</span><br>The Game Face Expert</span></figcaption><p class="cl-stars" aria-label="5 out of 5 stars">★★★★★</p></figure>
+      <figure class="cl-quote cl-testimonial"><p class="cl-quote__text">“Together, we created three offers with a natural progression between them, giving me a cohesive pathway through which clients can continue to deepen their work over time.”</p><figcaption class="cl-quote__by"><img class="cl-avatar" src="https://icoachlaunch.github.io/funnel-previews/dagmar-khan/phase-3/img/testimonial-3-29b00e.jpg" alt="Photo of Natalie Pryde" data-cfe-media="pass-testimonial-4"><span><span class="cl-quote__name">Natalie Pryde</span><br>Health Coach</span></figcaption><p class="cl-stars" aria-label="5 out of 5 stars">★★★★★</p></figure>
+      <figure class="cl-quote cl-testimonial"><p class="cl-quote__text">“Create systems that you can then refer back to so you don't feel so alone in the process. Dagmar is your woman for it.”</p><figcaption class="cl-quote__by"><img class="cl-avatar" src="https://icoachlaunch.github.io/funnel-previews/dagmar-khan/phase-3/img/testimonial-5-1378c1.jpg" alt="Photo of Meena Bhasin" data-cfe-media="pass-testimonial-5"><span><span class="cl-quote__name">Meena Bhasin</span><br>Pleasure Activist</span></figcaption><p class="cl-stars" aria-label="5 out of 5 stars">★★★★★</p></figure>
+      <figure class="cl-quote cl-testimonial"><p class="cl-quote__text">“I now actually truly believe that I can do this and do it well. Thank you Dagmar for your brilliance, patience and loving care.”</p><figcaption class="cl-quote__by"><img class="cl-avatar" src="https://icoachlaunch.github.io/funnel-previews/dagmar-khan/phase-3/img/testimonial-6-31d83b.jpg" alt="Photo of Denise Prendergast" data-cfe-media="pass-testimonial-6"><span><span class="cl-quote__name">Denise Prendergast</span><br>Napier, New Zealand</span></figcaption><p class="cl-stars" aria-label="5 out of 5 stars">★★★★★</p></figure>
     </div>
   </div>
 </section>
@@ -2892,18 +2599,8 @@ img.v3-deliv__sys { padding: 0; object-fit: contain; background: #fff; }
       <h2 class="cl-h2">Superfan Ecosystem™ Strategy Session — €297</h2>
       <p class="cl-body">One-time payment · 60-minute private session with Dagmar · your written Superfan Ecosystem™ Audit within 48 hours · book your time right after the masterclass.</p>
       <div class="cl-cta-stack">
-        <a class="cl-cta" href="#checkout"><span class="cl-cta__main">Yes — Book My Strategy Session — €297</span><span class="cl-cta__sub">Pay now · book your session right after the masterclass</span></a>
-        <p class="cl-center"><a class="cl-decline" href="4a-vip-confirmation.html">No thanks, Dagmar. I understand this is the only time the Superfan Ecosystem™ Strategy Session is offered at €297… I'll figure it out on my own. Take me to my VIP confirmation.</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="cl-section cl-section--panel" id="checkout" data-cfe="10-checkout">
-  <div class="cl-container cl-container--narrow">
-    <h2 class="cl-h2 cl-h2--center">Book your Superfan Ecosystem™ Strategy Session — €297</h2>
-    <div class="cl-center"></div>
-    <div class="cl-guarantee" style="margin-top: var(--sp-5)">
+        <a class="cl-cta" href="#checkout"><span class="cl-cta__main">Yes — Book My Strategy Session — €297</span></a>
+        <div class="cl-guarantee" data-cfe-optional="guarantee" style="margin-top: var(--sp-5)">
       <svg class="cl-seal" viewBox="0 0 120 120" role="img" aria-label="7-day money-back guarantee">
         <path class="cl-seal__burst" d="M60.0 2.0 L65.8 8.3 L72.9 3.5 L77.2 10.9 L85.2 7.7 L87.7 16.0 L96.2 14.7 L96.8 23.2 L105.3 23.8 L104.0 32.3 L112.3 34.8 L109.1 42.8 L116.5 47.1 L111.7 54.2 L118.0 60.0 L111.7 65.8 L116.5 72.9 L109.1 77.2 L112.3 85.2 L104.0 87.7 L105.3 96.2 L96.8 96.8 L96.2 105.3 L87.7 104.0 L85.2 112.3 L77.2 109.1 L72.9 116.5 L65.8 111.7 L60.0 118.0 L54.2 111.7 L47.1 116.5 L42.8 109.1 L34.8 112.3 L32.3 104.0 L23.8 105.3 L23.2 96.8 L14.7 96.2 L16.0 87.7 L7.7 85.2 L10.9 77.2 L3.5 72.9 L8.3 65.8 L2.0 60.0 L8.3 54.2 L3.5 47.1 L10.9 42.8 L7.7 34.8 L16.0 32.3 L14.7 23.8 L23.2 23.2 L23.8 14.7 L32.3 16.0 L34.8 7.7 L42.8 10.9 L47.1 3.5 L54.2 8.3Z"></path>
         <circle class="cl-seal__face" cx="60" cy="60" r="46"></circle>
@@ -2913,11 +2610,20 @@ img.v3-deliv__sys { padding: 0; object-fit: contain; background: #fff; }
         <text class="cl-seal__small" x="60" y="82" text-anchor="middle">GUARANTEE</text>
       </svg>
       <p class="cl-body"><strong>7-day money-back guarantee.</strong> If the session isn't worth it, tell us within 7 days for a full refund.</p>
+    </div><p class="cl-center"><a class="cl-decline" href="/vip-confirmed">No thanks, Dagmar. I understand this is the only time the Superfan Ecosystem™ Strategy Session is offered at €297… I'll figure it out on my own. Take me to my VIP confirmation.</a></p>
+      </div>
     </div>
+  </div>
+</section>
+
+<section class="cl-section cl-section--panel" id="checkout" data-cfe="10-checkout">
+  <div class="cl-container cl-container--narrow">
+    <h2 class="cl-h2 cl-h2--center">Book your Superfan Ecosystem™ Strategy Session — €297</h2>
+    <div class="cl-center"></div>
     <p class="cl-center cl-vip__secure"><span aria-hidden="true">🔒</span> One-click upgrade · nothing to fill in</p>
-    <div class="v3-oneclick" data-cfe-media="pass-upsell-block"><a class="cl-cta" href="#"><span class="cl-cta__main">Yes — Book My Strategy Session — €297</span><span class="cl-cta__sub">One click · charged to the card you just used</span></a><small>AI Studio one-click upsell block goes here · Yes / No thanks</small></div>
+    <div class="v3-oneclick" data-cfe-media="pass-upsell-block"><a class="cl-cta" href="#"><span class="cl-cta__main">Yes — Book My Strategy Session — €297</span></a><small>AI Studio one-click upsell block goes here · Yes / No thanks</small></div>
     <p class="cl-fine cl-center">One-time payment. Pay now, book your session right after the masterclass · 60 minutes on Zoom · your Audit within 48 hours</p>
-    <p class="cl-center"><a class="cl-decline" href="4a-vip-confirmation.html">No thanks — take me to my VIP confirmation.</a></p>
+    <p class="cl-center"><a class="cl-decline" href="/vip-confirmed">No thanks — take me to my VIP confirmation.</a></p>
   </div>
 </section>
 
@@ -2932,7 +2638,7 @@ img.v3-deliv__sys { padding: 0; object-fit: contain; background: #fff; }
 
 </div>
 <script>
-/* Cash Flow Engine™ funnel behaviour — popup + countdowns. No dependencies.
+/* Cash Flow Engine™ funnel behaviour — popup + countdowns + Add To Calendar menu. No dependencies.
    Popup:     <a href="#register" data-open="register">  +  <div class="cl-modal" id="register" hidden>
    Countdown: <div class="cl-countdown" data-deadline="2026-11-12T09:00:00+11:00">   (fixed date)
               <div class="cl-countdown" data-evergreen="15">                         (minutes, per visitor)
@@ -2985,6 +2691,69 @@ img.v3-deliv__sys { padding: 0; object-fit: contain; background: #fff; }
     }
     tick(); setInterval(tick, 1000);
   });
+
+  /* Add To Calendar (client funnels, V2.9): any link to a Google Calendar "TEMPLATE" address — the one
+     scripts/calendar-link.py writes from launch.json — opens a small menu: Google · Apple / iPhone (.ics) ·
+     Outlook · Office 365 · Yahoo. Without this script the link still opens Google Calendar. No account, no
+     third party. Coach Launch's own AddEvent buttons (.addeventatc) are left alone. */
+  var GCAL = 'calendar.google.com/calendar/render';
+  function calData(a) {
+    var u; try { u = new URL(a.href); } catch (x) { return null; }
+    var d = (u.searchParams.get('dates') || '').split('/');
+    if (d.length !== 2) return null;
+    return { t: u.searchParams.get('text') || 'Event', s: d[0], e: d[1], d: u.searchParams.get('details') || '',
+             l: u.searchParams.get('location') || '', g: a.href };
+  }
+  function iso(z) { return z.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z$/, '$1-$2-$3T$4:$5:$6Z'); }
+  function icsEsc(s) { return s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1'); }
+  function ics(c) {
+    var uid = (c.s + '-' + c.t).replace(/[^A-Za-z0-9]+/g, '-') + '@cfe';
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Cash Flow Engine//EN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+      'UID:' + uid, 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''), 'DTSTART:' + c.s, 'DTEND:' + c.e, 'SUMMARY:' + icsEsc(c.t),
+      'DESCRIPTION:' + icsEsc(c.d), 'LOCATION:' + icsEsc(c.l), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY',
+      'DESCRIPTION:' + icsEsc(c.t), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  }
+  function q(o) { return Object.keys(o).map(function (k) { return k + '=' + encodeURIComponent(o[k]); }).join('&'); }
+  function outlook(host, c) {
+    return 'https://' + host + '/calendar/0/deeplink/compose?' + q({ path: '/calendar/action/compose', rru: 'addevent',
+      subject: c.t, startdt: iso(c.s), enddt: iso(c.e), body: c.d, location: c.l });
+  }
+  function closeCal() { var m = document.querySelector('.cl-addcal'); if (m) m.remove(); }
+  function openCal(a, c) {
+    closeCal();
+    var cs = getComputedStyle(a), m = document.createElement('div');
+    m.className = 'cl-addcal'; m.setAttribute('role', 'menu');
+    m.style.cssText = 'position:absolute;z-index:2147483000;min-width:220px;padding:6px;border-radius:12px;background:#fff;'
+      + 'color:#1a1a1a;box-shadow:0 12px 32px rgba(0,0,0,.22);font-family:' + cs.fontFamily + ';font-size:15px;text-align:left';
+    [['Google Calendar', c.g],
+     ['Apple Calendar / iPhone', 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics(c)), 'event.ics'],
+     ['Outlook.com', outlook('outlook.live.com', c)],
+     ['Office 365', outlook('outlook.office.com', c)],
+     ['Yahoo Calendar', 'https://calendar.yahoo.com/?' + q({ v: 60, title: c.t, st: c.s, et: c.e, desc: c.d, in_loc: c.l })]
+    ].forEach(function (it) {
+      var b = document.createElement('a');
+      b.textContent = it[0]; b.href = it[1]; b.setAttribute('role', 'menuitem');
+      if (it[2]) b.download = it[2]; else { b.target = '_blank'; b.rel = 'noopener'; }
+      b.style.cssText = 'display:block;padding:10px 14px;border-radius:8px;color:inherit;text-decoration:none;font-weight:600';
+      b.onmouseenter = function () { b.style.background = 'rgba(0,0,0,.06)'; };
+      b.onmouseleave = function () { b.style.background = ''; };
+      b.addEventListener('click', function () { setTimeout(closeCal, 0); });
+      m.appendChild(b);
+    });
+    document.body.appendChild(m);
+    var r = a.getBoundingClientRect(), w = m.offsetWidth;
+    m.style.top = (window.scrollY + r.bottom + 8) + 'px';
+    m.style.left = Math.max(8, Math.min(window.scrollX + r.left + r.width / 2 - w / 2, window.scrollX + document.documentElement.clientWidth - w - 8)) + 'px';
+    var f = m.querySelector('a'); if (f) f.focus();
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.cl-addcal')) return;
+    var a = e.target.closest('a[href*="' + GCAL + '"]');
+    if (!a || a.classList.contains('addeventatc') || a.closest('.cl-addcal')) { closeCal(); return; }
+    var c = calData(a); if (!c) return;
+    e.preventDefault(); openCal(a, c);
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCal(); });
 })();
 
 /* CFE V3 · v3-anim.js — the page's only animation script (sections fade up, panels play once, in view).
